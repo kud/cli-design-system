@@ -1,0 +1,16 @@
+# Showcase screenshots for the kud.io page, from the spec's own cases: every
+# frame is drawn by the real kits (shui and @kud/ink-ui, pinned), never by hand.
+# 1000x400 at font 16 is about 90 columns by 18 rows: one row per variant,
+# with shui and ink-ui side by side in each configuration.
+out: docs/shots
+build: zsh scripts/shui.zsh
+width: 1000
+height: 400
+font_size: 16
+padding: 24
+theme: Catppuccin Mocha
+settle: 3s
+env: { FORCE_COLOR: "1" }
+command: node showcase/pill.mjs
+shots:
+  - name: pill
