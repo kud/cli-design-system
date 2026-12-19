@@ -1,0 +1,65 @@
+<div align="center">
+
+![Spec](https://img.shields.io/badge/spec-v0.1.0-FF8C00?style=flat-square)
+![No runtime](https://img.shields.io/badge/runtime-none-22C55E?style=flat-square)
+![MIT](https://img.shields.io/badge/licence-MIT-22C55E?style=flat-square)
+
+**CLI design system: one way to draw a terminal interface, implemented by any toolkit**
+
+</div>
+
+## What it is
+
+A specification, not a library. It holds the principles, the tokens and the expected output that terminal UI kits implement, each in its own language and in its own way. Nothing here is loaded at runtime and no kit depends on it.
+
+Two implementations today:
+
+| Kit | Language | Spec version |
+| --- | --- | --- |
+| [shui](https://github.com/kud/shui) | Zsh | in progress |
+| [@kud/ink-ui](https://github.com/kud/ink-ui) | TypeScript, Ink | in progress |
+
+Any other toolkit can join by copying the cases and passing them.
+
+## Features
+
+- **Principles** — eight rules with a do and a don't each, from "the plain text is the design" to "performance is part of the design"
+- **Tokens as values** — colour roles at every depth (truecolour, 256, 16, none), ink, emphasis, spacing, widths, casing, motion and performance budgets, as plain JSON
+- **Glyph roles** — which glyph each role draws, by name in [@kud/glyphs](https://github.com/kud/glyphs), which stays the one place glyphs are drawn
+- **Component specs** — purpose, anatomy, states, degradation and do/don't, starting with `pill`
+- **Conformance cases** — the expected plain text first, styled runs second, compared as cells rather than escape bytes
+- **Parity matrix** — every component, its counterpart in each kit, and where they diverge
+- **Its own checks** — cases parse, glyph roles exist, no two states print the same plain text, success and error stay apart in lightness
+
+## Layout
+
+```
+principles.md                 the eight principles
+foundations/tokens.json       colour roles, ink, states, emphasis, spacing, widths, casing, motion, performance
+foundations/glyph-roles.json  role → glyph name in @kud/glyphs
+components/<name>/spec.md     the component, in words
+components/<name>/cases/      <case>.md (input), <case>.80.txt (plain), <case>.80.styled.txt (styled runs)
+implementations.json          each kit, the spec version it conforms to, its known gaps, the parity matrix
+docs/parity.md                the parity matrix, generated
+docs/styled-runs.md           the notation styled cases use
+CONTRIBUTING.md               the checklist for writing a command that follows the spec
+```
+
+## Implementing the spec
+
+1. Copy `foundations/tokens.json` and the cases of the components you implement, at a tag, into your own tests. A small sync script is enough; never fetch at test time.
+2. Record the tag you copied in one place.
+3. Render each case with the input from its front-matter and compare with `<case>.80.txt` byte for byte. If you also check styled cases, decode your output into [styled runs](docs/styled-runs.md) and compare strings.
+4. Your build going red then always means "this kit no longer matches the version it says it implements", never "the spec moved".
+
+## Development
+
+```sh
+npm install
+npm test          # spec checks
+npm run parity    # regenerate docs/parity.md from implementations.json
+```
+
+## Licence
+
+MIT

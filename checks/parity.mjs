@@ -1,0 +1,25 @@
+import { readFileSync, writeFileSync } from "node:fs"
+
+const root = new URL("../", import.meta.url)
+const { parity, spec } = JSON.parse(readFileSync(new URL("implementations.json", root)))
+
+export const renderParity = () => {
+  const lines = [
+    "# Parity",
+    "",
+    `Generated from \`implementations.json\` (spec ${spec}) by \`npm run parity\`. Edit the JSON, never this file.`,
+    "",
+    "Spec status: `v0.1.0` has a full spec and cases; `planned` is shared vocabulary waiting for its spec; `kind-specific` is documented but not required of every implementation; `deprecated` should go.",
+  ]
+  for (const group of [...new Set(parity.map((row) => row.group))]) {
+    lines.push("", `## ${group}`, "", "| Component | Spec | shui | ink-ui | Divergence |", "| --- | --- | --- | --- | --- |")
+    for (const row of parity.filter((r) => r.group === group))
+      lines.push(`| ${row.component} | ${row.spec} | ${row.shui} | ${row.inkUi} | ${row.notes} |`)
+  }
+  return lines.join("\n") + "\n"
+}
+
+if (import.meta.url === `file://${process.argv[1]}`) {
+  writeFileSync(new URL("docs/parity.md", root), renderParity())
+  console.log(`docs/parity.md: ${parity.length} components`)
+}

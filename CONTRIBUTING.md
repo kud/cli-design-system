@@ -1,0 +1,21 @@
+# Contributor checklist
+
+For anyone writing a command-line tool on a kit that implements this spec. Follow it in order: every line is here because something shipped wrong once.
+
+1. **Read the kit before you write.** List each thing the command draws and map it to a component in [`docs/parity.md`](docs/parity.md).
+2. **Nothing hand-drawn.** No `printf "%-20s"`, no raw escape codes, no layout built from `echo`. If no component fits, add one to the kit (docs, example, plain fallback, 40-column behaviour, tests), then use it.
+3. **Pick the surface.** Does it own the screen? Full screen, plus a receipt inline on leaving. Otherwise inline, one rail, always closed.
+4. **Write the plain output first,** then add emphasis by role: the answer bright, context `secondary`, furniture `muted`.
+5. **Every state is a glyph plus a word.** Tokens only, never a hue name.
+6. **Waiting means a spinner in the icon slot,** which becomes the result glyph in place. No fixed icon during I/O.
+7. **Close on a receipt:** what changed, what's left, the next command. An empty result says so and exits 0.
+8. **Errors go to stderr:** what, why, `→ run: …`, raw cause at the end. Exit 0 done, 1 failed, 2 misused.
+9. **Offer both modes.** Direct with flags; bare on a TTY opens a picker; bare without a TTY prints usage and exits 2. Destructive steps confirm, and `--yes` skips it.
+10. **Help is declared,** never drawn by hand.
+11. **Verify like a reader:** run it at 80 and 40 columns, piped through `cat`, with `NO_COLOR=1` and `NO_MOTION=1`. Regenerate screenshots from fixtures.
+12. **Ask the brightness question:** is the answer the brightest thing on screen, and does every failure path say why?
+
+## Changing the spec
+
+- A change to a case is a change to the contract: bump the minor and say which components moved in the changelog.
+- Run `npm test` before opening a pull request; edit `implementations.json` and run `npm run parity` rather than editing `docs/parity.md`.

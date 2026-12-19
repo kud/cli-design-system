@@ -1,0 +1,15 @@
+{
+  "name": "cli-design-system",
+  "version": "0.0.0",
+  "private": true,
+  "description": "A CLI design system: principles, tokens and conformance cases that terminal UI kits implement.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "test": "node checks/check.mjs",
+    "parity": "node checks/parity.mjs"
+  },
+  "devDependencies": {
+    "@kud/glyphs": "^0.6.0"
+  }
+}

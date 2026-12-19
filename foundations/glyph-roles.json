@@ -1,0 +1,29 @@
+{
+  "source": "@kud/glyphs",
+  "roles": {
+    "success": "check",
+    "error": "cross",
+    "warning": "warning",
+    "info": "info",
+    "pending": "circle-empty",
+    "asking": "question",
+    "pointer": "pointer",
+    "ticked": "circle",
+    "unticked": "circle-empty",
+    "bullet": "bullet",
+    "link": "link",
+    "pillCapLeft": "pl-cap-left",
+    "pillCapRight": "pl-cap-right",
+    "pillCapLeftThin": "pl-cap-left-thin",
+    "pillCapRightThin": "pl-cap-right-thin"
+  },
+  "literal": {
+    "skipped": "–",
+    "rule": "─",
+    "ellipsis": "…",
+    "treeBranch": "├─",
+    "treeLast": "└─",
+    "treeRail": "│",
+    "magnitude": "▁▂▄▆█"
+  }
+}
