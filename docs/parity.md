@@ -8,7 +8,7 @@ Spec status: `v0.1.0` has a full spec and cases; `planned` is shared vocabulary 
 
 | Component | Spec | shui | ink-ui | Divergence |
 | --- | --- | --- | --- | --- |
-| status message | planned | `shui message <type>`, `shui success|error|warning|info`, `shui muted` | `StatusMessage` | Same shape, different colours (shui hard-codes ANSI 32/31/33/36). |
+| status message | planned | `shui message <type>`, `shui success\|error\|warning\|info`, `shui muted` | `StatusMessage` | Same shape, different colours (shui hard-codes ANSI 32/31/33/36). |
 | badge | planned | `shui badge` | `Badge` | Colour drift as for status message. |
 | pill | v0.1.0 | `shui pill` | `Pill` | Plain output agrees (`[WORD]`); fills and inks contradict. ink-ui adds soft, outline and tonal tones; shui adds aliases (primary, major, minor, patch, danger, done) and raw 0–255 fills. |
 | banner | planned | `shui banner` | `Banner` |  |
@@ -23,10 +23,10 @@ Spec status: `v0.1.0` has a full spec and cases; `planned` is shared vocabulary 
 
 | Component | Spec | shui | ink-ui | Divergence |
 | --- | --- | --- | --- | --- |
-| heading tiers | planned | `shui section|subtitle|subsection`, `shui title*` | `Header` | ink-ui's Header is a screen header, not three inline tiers. |
-| divider, spacer | planned | `shui divider|hr|spacer|fence` | `Divider`, `Spacer` | shui's fence has no ink-ui counterpart. |
+| heading tiers | planned | `shui section\|subtitle\|subsection`, `shui title*` | `Header` | ink-ui's Header is a screen header, not three inline tiers. |
+| divider, spacer | planned | `shui divider\|hr\|spacer\|fence` | `Divider`, `Spacer` | shui's fence has no ink-ui counterpart. |
 | box, panel | planned | `shui box` | `Panel` |  |
-| record card | planned | `shui headline|lead|fields` | `Card` | shui's card is richer: headline with live spinner, lead, pills. |
+| record card | planned | `shui headline\|lead\|fields` | `Card` | shui's card is richer: headline with live spinner, lead, pills. |
 | full-screen page | kind-specific | `shui screen` | `Page` | Both leave a receipt on exit. |
 | tabs | planned | `shui tabs` | `Tabs`, `useTabs` |  |
 | columns | planned | partial: column markup inside `shui multiselect` | `Columns` | shui has no general columns layout. |
@@ -70,10 +70,10 @@ Spec status: `v0.1.0` has a full spec and cases; `planned` is shared vocabulary 
 | --- | --- | --- | --- | --- |
 | spinner | planned | `shui spinner`, `shui loader` | `Spinner` | shui hand-types its frames; ink-ui takes them from a library. |
 | timeline | planned | `shui timeline` | `createTimeline` | Shared fixtures exist; ink-ui lacks secret, plan and pending rows. Moves here next. |
-| task steps | planned | `shui task-start|task-done`, step counter | missing | Overlaps the timeline; candidate for retirement. |
+| task steps | planned | `shui task-start\|task-done`, step counter | missing | Overlaps the timeline; candidate for retirement. |
 | skeleton rows | planned | missing | `SkeletonBar`, `SkeletonRows` |  |
 | loading screen | kind-specific | missing | `LoadingScreen` |  |
 | terminal tab progress (OSC 9;4) | planned | inside `progress`, `spinner`, `timeline` | `useTerminalProgress` (not exported) |  |
 | synchronised output | planned | missing | built into the renderer |  |
 | motion policy (NO_MOTION, screen reader) | planned | missing | built in | shui ignores NO_MOTION. |
-| typewriter, fade-in | deprecated | `shui typewriter|fade-in` | missing | Break principle 4. |
+| typewriter, fade-in | deprecated | `shui typewriter\|fade-in` | missing | Break principle 4. |
