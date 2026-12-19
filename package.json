@@ -7,9 +7,14 @@
   "type": "module",
   "scripts": {
     "test": "node checks/check.mjs",
-    "parity": "node checks/parity.mjs"
+    "parity": "node checks/parity.mjs",
+    "shots": "cli-shots",
+    "showcase": "zsh scripts/shui.zsh && node showcase/pill.mjs"
   },
   "devDependencies": {
-    "@kud/glyphs": "^0.6.0"
+    "@kud/glyphs": "^0.6.0",
+    "@kud/ink-ui": "0.49.0",
+    "ink": "7.1.1",
+    "react": "19.3.1"
   }
 }
