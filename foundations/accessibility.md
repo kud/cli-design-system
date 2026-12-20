@@ -50,4 +50,4 @@ Plain words. An error says what happened and what to do next, and the next comma
 
 ## Where the kits stand
 
-The parity matrix in [`docs/parity.md`](../docs/parity.md) has an Accessibility column with each kit's known gaps. `not audited` means nobody has checked yet.
+The parity matrix in [`docs/parity.mdx`](../docs/parity.mdx) has an Accessibility column with each kit's known gaps. `not audited` means nobody has checked yet.
