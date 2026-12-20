@@ -53,7 +53,8 @@ Steps move `pending → running → done | failed`; a step after a failure is `s
 - `NO_MOTION`, no TTY, `TERM=dumb` or a screen reader: no spinner and no redraw. Only `03-done` or `04-failed` prints, so each has to stand on its own.
 - `NO_COLOR`: the `-no-color` frames. Glyphs and words carry every state.
 - Piped without a TTY: the confirm cannot be asked. The command needs `--yes`, or prints usage and exits 2.
+- 40 columns (`03-done.40` and its twin): key-value fields and the confirm question wrap at a word, with a two-cell indent; the timeline already fits; the receipt follows its own 40-column rule. The other frames are pending at 40.
 
 ## To become stable
 
-Cases for `heading-tiers`, `key-value-fields`, `confirm`, `timeline`, `spinner`, `receipt` and `error-block`, then ASCII-glyph and 40-column frames.
+Cases for `heading-tiers`, `key-value-fields`, `confirm`, `timeline`, `spinner`, `receipt` and `error-block`, then ASCII-glyph frames and the remaining 40-column frames.

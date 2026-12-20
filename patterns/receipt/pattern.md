@@ -35,7 +35,7 @@ These are alternatives, not a sequence.
 | `03-partial` | some done, the rest named, how to finish | 1 |
 | `04-after-full-screen` | printed inline after leaving a picker without acting | 0 |
 
-Each is one line, region 1 `receipt`.
+Each is one line at 80 columns, region 1 `receipt`. `03-partial` also has a 40-column frame; the others are pending at 40.
 
 ## States
 
@@ -44,7 +44,7 @@ Each is one line, region 1 `receipt`.
 ## Degradation
 
 - `NO_COLOR`: the text does not change, so there are no twins.
-- 40 columns: the next command is the last thing to give way; the what's-left clause truncates with `…` first.
+- 40 columns: the line wraps at its ` · ` separators, never inside a clause, and drops the separator at the break; each continuation line is indented two cells, under the verb. The next command is the last thing to give way and never truncates. A what's-left clause that cannot fit a line on its own truncates with `…`.
 
 ## To become stable
 

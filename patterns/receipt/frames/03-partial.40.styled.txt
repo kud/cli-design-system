@@ -1,0 +1,3 @@
+{fg=214}{/} {fg=214}rotated{/}{b}  2 of 3{/}
+  {fg=250}worker kept the old token{/}
+  {fg=247}acme rotate --only worker{/}

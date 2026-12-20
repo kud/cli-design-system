@@ -1,0 +1,14 @@
+acme rotate  PROD
+
+  API_TOKEN  STALE
+  last rotated 94 days ago · 3 services
+
+ Rotate API_TOKEN on ci, deploy and
+  worker? yes
+
+   issue new token               0.8s
+   push to ci, deploy, worker    2.4s
+   revoke old token              0.3s
+
+ rotated  API_TOKEN on 3 services
+  next due 20 Mar · acme status

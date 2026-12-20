@@ -45,6 +45,7 @@ The reader stays here only as long as it takes to pick. One cursor row, selectio
 
 - No TTY or `TERM=dumb`: the picker never opens. The command prints usage and exits 2.
 - `NO_COLOR`: the twin. Pointer, ticks and bold carry focus and selection.
+- 40 columns (`01-choose.40` and its twin): the page is 39 cells, the pill stays on the right of the heading, list columns close to two-cell gaps and then the last column truncates with `…`, and the key hints wrap between pairs, never inside one. `02-cancelled` follows the receipt's 40-column rule; its frame is pending.
 
 ## To become stable
 
