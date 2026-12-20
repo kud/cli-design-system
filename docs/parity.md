@@ -1,8 +1,8 @@
 # Parity
 
-Generated from `implementations.json` (spec 0.1.0) by `npm run parity`. Edit the JSON, never this file.
+Generated from `implementations.json` (spec 0.2.0) by `npm run parity`. Edit the JSON, never this file.
 
-Spec status: `v0.1.0` has a full spec and cases; `planned` is shared vocabulary waiting for its spec; `kind-specific` is documented but not required of every implementation; `deprecated` should go.
+Spec status: a version (`v0.2.0`) means a full spec and cases; `planned` is shared vocabulary waiting for its spec; `kind-specific` is documented but not required of every implementation; `deprecated` should go.
 
 ## Feedback
 
@@ -10,7 +10,7 @@ Spec status: `v0.1.0` has a full spec and cases; `planned` is shared vocabulary 
 | --- | --- | --- | --- | --- |
 | status message | planned | `shui message <type>`, `shui success\|error\|warning\|info`, `shui muted` | `StatusMessage` | Same shape, different colours (shui hard-codes ANSI 32/31/33/36). |
 | badge | planned | `shui badge` | `Badge` | Colour drift as for status message. |
-| pill | v0.1.0 | `shui pill` | `Pill` | Plain output agrees (`[WORD]`); fills and inks contradict. ink-ui adds soft, outline and tonal tones; shui adds aliases (primary, major, minor, patch, danger, done) and raw 0–255 fills. |
+| pill | v0.2.0 | `shui pill` | `Pill` | Both pass the cases: fills by role, ink 0 or 231. ink-ui adds soft, outline and tonal tones; shui adds aliases (primary, major, minor, patch, danger, done) and raw 0–255 fills. |
 | banner | planned | `shui banner` | `Banner` |  |
 | alert (boxed, with a body) | planned | missing | `Alert` | Belongs in the shared vocabulary. |
 | toast | kind-specific | missing | `Toast` (on `LayerHost`) | Full-screen only. |
