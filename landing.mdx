@@ -25,15 +25,15 @@ title: CLI design system
   title="A spec, not a library"
   sub="The principles, the tokens and the expected output live here. Each kit implements them in its own language, with its own API. Nothing here is loaded at runtime, and no kit depends on it."
 >
-  <Install label="what a case looks like">
+  <Install label="a case and its contract">
 
 ```text
-# components/pill/cases/error-no-color.md
+# …/pill/cases/error-no-color.md
 variant: error
-text: FAILED
-colour: none
+text:    FAILED
+colour:  none
 
-# error-no-color.80.txt, the contract
+# error-no-color.80.txt
 [FAILED]
 ```
 
@@ -48,17 +48,13 @@ colour: none
 
 ![The seven pill variants drawn by shui and ink-ui, with Nerd Font caps, in ASCII and without colour](https://raw.githubusercontent.com/kud/cli-design-system/HEAD/docs/shots/pill.png)
 
-  <Install label="shui">
+  <Install label="two kits, one pill">
 
-```zsh
+```text
+# shui, in Zsh
 shui pill error FAILED
-```
 
-  </Install>
-
-  <Install label="@kud/ink-ui">
-
-```tsx
+# @kud/ink-ui, in Ink
 <Pill variant="error">FAILED</Pill>
 ```
 
@@ -73,9 +69,9 @@ shui pill error FAILED
   <Install label="the same pill, three ways">
 
 ```text
-colour, Nerd Font   ⟨FAILED⟩   white on red, rounded caps
-ASCII glyphs        [FAILED]   red text
-NO_COLOR            [FAILED]   no escape codes at all
+Nerd Font  ⟨FAILED⟩  white on red
+ASCII      [FAILED]  red text
+NO_COLOR   [FAILED]  no escape codes
 ```
 
   </Install>
@@ -113,10 +109,11 @@ NO_COLOR            [FAILED]   no escape codes at all
   <Install label="in your kit's repo">
 
 ```sh
-# 1. copy tokens and the cases you implement, at a tag
-# 2. record that tag in one place
-# 3. render each case, compare with <case>.80.txt byte for byte
-# 4. optionally decode your output into styled runs and compare those
+# 1. copy tokens and cases at a tag
+# 2. pin that tag in one place
+# 3. render every case
+# 4. byte-diff with <case>.80.txt
+# 5. optional: diff styled runs
 ```
 
   </Install>
