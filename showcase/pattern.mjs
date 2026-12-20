@@ -5,13 +5,13 @@
 // pattern's components. Run through `npm run shots`, which captures each frame
 // into docs/shots/patterns/<pattern>-<frame>.png.
 //
-//   node showcase/pattern.mjs <pattern> <frame>
+//   node showcase/pattern.mjs <pattern> <frame> [columns]
 import { existsSync, readFileSync } from "node:fs"
 
 const root = new URL("../", import.meta.url)
-const [pattern, frame] = process.argv.slice(2)
+const [pattern, frame, columns = "80"] = process.argv.slice(2)
 if (!pattern || !frame) {
-  console.error("usage: node showcase/pattern.mjs <pattern> <frame>")
+  console.error("usage: node showcase/pattern.mjs <pattern> <frame> [columns]")
   process.exit(2)
 }
 
@@ -33,10 +33,10 @@ const sgr = (attrs) => {
 }
 
 const frames = new URL(`patterns/${pattern}/frames/`, root)
-const styled = new URL(`${frame}.80.styled.txt`, frames)
-const plain = new URL(`${frame}.80.txt`, frames)
+const styled = new URL(`${frame}.${columns}.styled.txt`, frames)
+const plain = new URL(`${frame}.${columns}.txt`, frames)
 if (!existsSync(plain)) {
-  console.error(`no frame ${pattern}/${frame}`)
+  console.error(`no frame ${pattern}/${frame} at ${columns} columns`)
   process.exit(1)
 }
 const source = readFileSync(existsSync(styled) ? styled : plain, "utf8").replace(/\n$/, "")

@@ -39,3 +39,11 @@ shots:
     command: node showcase/pattern.mjs receipt 04-after-full-screen
   - name: status-report-01-report
     command: node showcase/pattern.mjs status-report 01-report
+  # 40-column frames: what the page shows for patterns wider than 40 at 80, so
+  # they stay legible on a phone.
+  - name: guided-flow-03-done-40
+    command: node showcase/pattern.mjs guided-flow 03-done 40
+  - name: picker-01-choose-40
+    command: node showcase/pattern.mjs picker 01-choose 40
+  - name: receipt-03-partial-40
+    command: node showcase/pattern.mjs receipt 03-partial 40
