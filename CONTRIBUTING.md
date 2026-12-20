@@ -19,3 +19,14 @@ For anyone writing a command-line tool on a kit that implements this spec. Follo
 
 - A change to a case is a change to the contract: bump the minor and say which components moved in the changelog.
 - Run `npm test` before opening a pull request; edit `implementations.json` and run `npm run parity` rather than editing `docs/parity.md`.
+
+## Spec first for every kit component
+
+This repository is the base; the kits (shui, @kud/ink-ui, any other) interpret it, never the other way round. A new component, or a new variant or behaviour of an existing one, lands here first:
+
+1. Its spec under `components/<name>/spec.md`.
+2. Its conformance cases under `components/<name>/cases/`.
+3. Its entry in `implementations.json`, then `npm run parity`.
+4. A tag.
+
+Only then does a kit implement it, against that tag. A kit pull request that adds a component with no spec here is sent back until the spec exists.
