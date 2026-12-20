@@ -217,7 +217,7 @@ for (const pattern of existsSync(patternsDir) ? readdirSync(patternsDir) : []) {
   for (const name of nonTty) if (name !== "none" && !names.has(name)) fail(`${at}: non-tty names ${name}, which is not a frame`)
 }
 
-if (read("docs/parity.md") !== renderParity()) fail("docs/parity.md is stale: run npm run parity")
+if (read("docs/parity.mdx") !== renderParity()) fail("docs/parity.mdx is stale: run npm run parity")
 
 if (failures.length) {
   for (const message of failures) console.error(`✗ ${message}`)

@@ -5,7 +5,10 @@ const { parity, spec } = JSON.parse(readFileSync(new URL("implementations.json",
 
 export const renderParity = () => {
   const lines = [
-    "# Parity",
+    "---",
+    "title: Parity",
+    "description: Every component, its counterpart in each kit, and where they diverge.",
+    "---",
     "",
     `Generated from \`implementations.json\` (spec ${spec}) by \`npm run parity\`. Edit the JSON, never this file.`,
     "",
@@ -20,6 +23,6 @@ export const renderParity = () => {
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
-  writeFileSync(new URL("docs/parity.md", root), renderParity())
-  console.log(`docs/parity.md: ${parity.length} components`)
+  writeFileSync(new URL("docs/parity.mdx", root), renderParity())
+  console.log(`docs/parity.mdx: ${parity.length} components`)
 }

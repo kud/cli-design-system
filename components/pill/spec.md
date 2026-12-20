@@ -71,4 +71,4 @@ Declared, not yet specified: tones (`soft`, `outline`, `tonal`), light ground, t
 
 - `<case>.md`: the input as flat front-matter (`variant`, `text`, `colour`, `glyphs`, `ground`) and a sentence of intent.
 - `<case>.80.txt`: the expected plain output, the primary contract. The file ends with one newline that is not part of the output.
-- `<case>.80.styled.txt` (coloured cases only): the expected styled runs, compared as cells, never as raw escape bytes. See [the run notation](../../docs/styled-runs.md).
+- `<case>.80.styled.txt` (coloured cases only): the expected styled runs, compared as cells, never as raw escape bytes. See [the run notation](../../docs/styled-runs.mdx).
