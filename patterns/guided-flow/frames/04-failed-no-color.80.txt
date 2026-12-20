@@ -1,0 +1,13 @@
+acme rotate  [PROD]
+
+  API_TOKEN  [STALE]  last rotated 94 days ago · 3 services
+
+ Rotate API_TOKEN on ci, deploy and worker? yes
+
+   issue new token               0.8s
+   push to ci, deploy, worker    worker refused
+  – revoke old token              skipped
+
+ Rotate failed: worker refused the new token, old one still live
+  → run: acme rotate API_TOKEN --only worker
+  HTTP 403 forbidden · token_scope_missing

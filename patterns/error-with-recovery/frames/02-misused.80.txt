@@ -1,0 +1,3 @@
+ Unknown secret: API_TOKN, nothing rotated
+  → run: acme rotate API_TOKEN
+  known secrets: API_TOKEN, CI_TOKEN, DB_PASS

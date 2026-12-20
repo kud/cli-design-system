@@ -1,0 +1,51 @@
+---
+status: draft
+surface: fullscreen
+composes: [full-screen-page, heading-tiers, pill, divider, multiple-choice, key-hints-footer, receipt]
+sequence: 01 → 02
+no-color: twins
+ascii: pending
+non-tty: none
+keyboard: list
+---
+
+# Picker
+
+Choose, then leave a receipt inline. What a bare command opens on a TTY when it needs a choice the flags didn't give.
+
+## Intent
+
+The reader stays here only as long as it takes to pick. One cursor row, selection shown by a glyph, keys declared at the bottom. Leaving always prints a line inline, because the alternate screen takes everything on it when it closes.
+
+## Components
+
+| Component | Role |
+| --- | --- |
+| `full-screen-page` | the alternate screen and its frame |
+| `heading-tiers`, `pill` | the command, what is being chosen, the environment |
+| `divider` | the rules above the list and above the footer |
+| `multiple-choice` | the list: pointer on the cursor row, `●` ticked, `○` not |
+| `key-hints-footer` | the keys, declared, never invented per tool |
+| `receipt` | the inline line left after leaving |
+
+## Frames
+
+| Frame | Shows | Regions (line → component) |
+| --- | --- | --- |
+| `01-choose` | one of three ticked, cursor on it | 1 `heading-tiers`, 2 `divider`, 3–5 `multiple-choice`, 9 `divider`, 10 `key-hints-footer` |
+| `02-cancelled` | the line left inline after `esc` | 1 `receipt` |
+
+`01-choose-no-color` is its `NO_COLOR` twin. On `enter` the picker hands over to a guided flow instead of `02-cancelled`.
+
+## Keyboard
+
+`↑` `↓` (and `k` `j`) move, `space` ticks, `enter` acts, `esc` or `q` cancels, `ctrl-c` cancels too. Every key is in the footer. Focus is the pointer glyph plus bold, never a highlight colour alone; ticking is a glyph change (`○` to `●`). Leaving by any key restores the screen and prints the receipt inline.
+
+## Degradation
+
+- No TTY or `TERM=dumb`: the picker never opens. The command prints usage and exits 2.
+- `NO_COLOR`: the twin. Pointer, ticks and bold carry focus and selection.
+
+## To become stable
+
+Cases for `full-screen-page`, `heading-tiers`, `divider`, `multiple-choice`, `key-hints-footer` and `receipt`.

@@ -47,8 +47,9 @@ Why 231 and not 15: indices 0 to 15 are the terminal palette, which themes repai
 | colour on, Nerd Font glyphs | `<cap>WORD<cap>`, filled |
 | `NO_COLOR`, or colour depth `none` | `[WORD]`, no escape codes at all |
 | ASCII glyph set (no caps available) | `[WORD]`, painted in the fill role as foreground |
+| not a TTY, or `TERM=dumb`, colour not forced | as `NO_COLOR`: `[WORD]` |
 
-The plain text keeps the same width (`len + 2`) in all three, so a row laid out for one never shifts in another.
+The plain text keeps the same width (`len + 2`) in every row, so a row laid out for one never shifts in another.
 
 ## Not yet specified
 

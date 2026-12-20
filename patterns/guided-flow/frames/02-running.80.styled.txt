@@ -1,0 +1,9 @@
+{b}acme rotate{/}  {fg=208}{/}{fg=0 bg=208}PROD{/}{fg=208}{/}
+
+  API_TOKEN  {fg=214}{/}{fg=0 bg=214}STALE{/}{fg=214}{/}  {fg=246}last rotated 94 days ago{/}{fg=8} · 3 services{/}
+
+{fg=79}{/} Rotate API_TOKEN on ci, deploy and worker? {fg=246}yes{/}
+
+  {fg=79}{/} issue new token               {fg=8}0.8s{/}
+  {fg=208}⠹{/} push to ci, deploy, worker    {fg=8}2 of 3{/}
+  {fg=8}○{/} {fg=8}revoke old token{/}

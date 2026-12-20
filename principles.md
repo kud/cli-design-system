@@ -1,6 +1,6 @@
 # Principles
 
-Eight rules every implementation follows. Each comes with one thing to do and one thing not to.
+Nine rules every implementation follows. Each comes with one thing to do and one thing not to.
 
 ## 1. The plain text is the design
 
@@ -57,3 +57,10 @@ A slow first frame is a design failure, not only an engineering one. Budgets liv
 
 - Do: synchronised output (`CSI ? 2026 h`) around every frame, redraw only the region that changed, measure width without forking.
 - Don't: a pipeline of subprocesses per table cell, or a spinner that drives a full repaint.
+
+## 9. Accessible by default
+
+Contrast, colour independence, plain output for screen readers, reduced motion, the keyboard and narrow terminals are part of the design, not a pass at the end. The full rules, and what the checks enforce, are in [`foundations/accessibility.md`](foundations/accessibility.md).
+
+- Do: every text role at 4.5:1 on the reference background, every state a glyph and a word, `esc` out of every full screen.
+- Don't: a spinner piped into a log file, a focus shown only by a background colour, or a state you can only tell by its hue.

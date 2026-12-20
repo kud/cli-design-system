@@ -10,5 +10,6 @@ A styled case describes what each cell looks like, not which escape bytes produc
 - Attributes, always in this order and separated by one space: `fg=N`, `bg=N` (ANSI 256 indices), then `b` for bold.
 - Adjacent cells with the same attributes form one run. A change of attributes closes the run and opens the next.
 - Resets that change nothing visible are not represented.
+- A line never ends in spaces, inside a run or out. Padding at the end of a line is trimmed, so the styled text still equals the plain text.
 
 To check an implementation, render the case with colour forced at the case's depth, decode its escape codes into this notation, and compare strings.

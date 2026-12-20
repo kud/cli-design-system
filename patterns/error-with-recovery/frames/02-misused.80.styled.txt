@@ -1,0 +1,3 @@
+{fg=203}{/}{b} Unknown secret: API_TOKN{/}{fg=246}, nothing rotated{/}
+{fg=8}  → run: {/}acme rotate API_TOKEN
+{fg=8}  known secrets: API_TOKEN, CI_TOKEN, DB_PASS{/}

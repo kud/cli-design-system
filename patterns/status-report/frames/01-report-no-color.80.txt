@@ -1,0 +1,9 @@
+acme status  [PROD]  · 3 secrets
+
+  NAME         ROTATED    SERVICES   STATE
+  ───────────  ─────────  ─────────  ─────────
+  API_TOKEN    94 days    3           stale
+  CI_TOKEN     12 days    1           fresh
+  DB_PASS       2 days    2           fresh
+
+ 1 stale · 2 fresh · acme rotate API_TOKEN to fix
