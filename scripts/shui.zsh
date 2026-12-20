@@ -2,7 +2,7 @@
 # Checks out the shui release the showcase draws, into .cache/shui. The ref is
 # pinned so a regenerated screenshot only changes when this line does.
 set -eu
-ref=v1.16.1
+ref=v1.18.1
 dir=${0:A:h}/../.cache/shui
 if [[ ! -d $dir/.git ]]; then
   git -c advice.detachedHead=false clone --quiet --depth 1 --branch $ref https://github.com/kud/shui.git $dir
