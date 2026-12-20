@@ -1,0 +1,9 @@
+{b}acme status{/}  {fg=208}{/}{fg=0 bg=208}PROD{/}{fg=208}{/}{fg=8}  · 3 secrets{/}
+
+{fg=246}  NAME         ROTATED    SERVICES   STATE{/}
+{fg=8}  ───────────  ─────────  ─────────  ─────────{/}
+  API_TOKEN    {b}94 days{/}    3          {fg=214} stale{/}
+  CI_TOKEN     12 days    1          {fg=79} fresh{/}
+  DB_PASS       2 days    2          {fg=79} fresh{/}
+
+{fg=214}{/}{b} 1 stale{/}{fg=8} · 2 fresh · acme rotate API_TOKEN to fix{/}

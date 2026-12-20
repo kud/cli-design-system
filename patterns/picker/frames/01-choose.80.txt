@@ -1,0 +1,10 @@
+ acme rotate · choose secrets                                          PROD
+ ────────────────────────────────────────────────────────────────────────────
+ ❯ ● API_TOKEN    94 days   ci, deploy, worker
+   ○ CI_TOKEN     12 days   ci
+   ○ DB_PASS       2 days   deploy, worker
+
+
+ 1 selected of 3
+ ────────────────────────────────────────────────────────────────────────────
+ ↑↓ move   space tick   enter rotate   esc cancel

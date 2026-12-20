@@ -9,12 +9,12 @@ export const renderParity = () => {
     "",
     `Generated from \`implementations.json\` (spec ${spec}) by \`npm run parity\`. Edit the JSON, never this file.`,
     "",
-    "Spec status: a version (`v0.2.0`) means a full spec and cases; `planned` is shared vocabulary waiting for its spec; `kind-specific` is documented but not required of every implementation; `deprecated` should go.",
+    "Spec status: a version (`v0.2.0`) means a full spec and cases; `planned` is shared vocabulary waiting for its spec; `kind-specific` is documented but not required of every implementation; `deprecated` should go. Accessibility lists each kit's known gaps against [`foundations/accessibility.md`](../foundations/accessibility.md); `not audited` means nobody has checked yet.",
   ]
   for (const group of [...new Set(parity.map((row) => row.group))]) {
-    lines.push("", `## ${group}`, "", "| Component | Spec | shui | ink-ui | Divergence |", "| --- | --- | --- | --- | --- |")
+    lines.push("", `## ${group}`, "", "| Component | Spec | shui | ink-ui | Divergence | Accessibility |", "| --- | --- | --- | --- | --- | --- |")
     for (const row of parity.filter((r) => r.group === group))
-      lines.push(`| ${row.component} | ${row.spec} | ${row.shui} | ${row.inkUi} | ${row.notes} |`)
+      lines.push(`| ${row.component} | ${row.spec} | ${row.shui} | ${row.inkUi} | ${row.notes} | ${row.accessibility} |`)
   }
   return lines.join("\n") + "\n"
 }

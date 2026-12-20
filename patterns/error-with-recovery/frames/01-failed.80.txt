@@ -1,0 +1,3 @@
+ Rotate failed: DB_PASS is locked by another rotation
+  → run: acme status DB_PASS
+  lock held by deploy since 09:14 · lock_conflict

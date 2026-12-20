@@ -17,5 +17,10 @@ For anyone writing a command-line tool on a kit that implements this spec. Follo
 
 ## Changing the spec
 
+- Components go into the spec, with cases, before any kit builds them.
+- A pattern may land as `status: draft` before its components are specified; it turns `stable` only once each component it composes has cases. Its frames follow [`foundations/system.md`](foundations/system.md#frames): invented content only, plain first, no line ending in spaces, a `-no-color` twin wherever `NO_COLOR` changes the text, a `## Keyboard` section if it is interactive.
+- A frame that needs something no component has is a missing component: add it to `implementations.json` as `planned`, then specify it.
+- A colour change keeps every text role and pill pair at 4.5:1 on the reference backgrounds ([`foundations/accessibility.md`](foundations/accessibility.md)); a waiver is an open decision, never a fix.
+
 - A change to a case is a change to the contract: bump the minor and say which components moved in the changelog.
 - Run `npm test` before opening a pull request; edit `implementations.json` and run `npm run parity` rather than editing `docs/parity.md`.

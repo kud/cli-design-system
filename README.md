@@ -1,6 +1,6 @@
 <div align="center">
 
-![Spec](https://img.shields.io/badge/spec-v0.2.0-FF8C00?style=flat-square)
+![Spec](https://img.shields.io/badge/spec-v0.3.0-FF8C00?style=flat-square)
 ![No runtime](https://img.shields.io/badge/runtime-none-22C55E?style=flat-square)
 ![MIT](https://img.shields.io/badge/licence-MIT-22C55E?style=flat-square)
 
@@ -23,22 +23,28 @@ Any other toolkit can join by copying the cases and passing them.
 
 ## Features
 
-- **Principles** — eight rules with a do and a don't each, from "the plain text is the design" to "performance is part of the design"
+- **Principles** — nine rules with a do and a don't each, from "the plain text is the design" to "accessible by default"
+- **Accessibility** — contrast, colour independence, plain output, motion, keyboard, layout and language, checked where they can be
 - **Tokens as values** — colour roles at every depth (truecolour, 256, 16, none), ink, emphasis, spacing, widths, casing, motion and performance budgets, as plain JSON
 - **Glyph roles** — which glyph each role draws, by name in [@kud/glyphs](https://github.com/kud/glyphs), which stays the one place glyphs are drawn
 - **Component specs** — purpose, anatomy, states, degradation and do/don't, starting with `pill`
 - **Conformance cases** — the expected plain text first, styled runs second, compared as cells rather than escape bytes
-- **Parity matrix** — every component, its counterpart in each kit, and where they diverge
-- **Its own checks** — cases parse, glyph roles exist, no two states print the same plain text, success and error stay apart in lightness
+- **Patterns** — components composed into screens and flows for one job (guided flow, status report, error with recovery, picker, receipt), as ordered plain and styled frames
+- **Parity matrix** — every component, its counterpart in each kit, where they diverge and their accessibility gaps
+- **Its own checks** — cases and frames parse, glyph roles exist, no two states print the same plain text, success and error stay apart in lightness, text roles meet 4.5:1 contrast, every pattern composes known components
 
 ## Layout
 
 ```
-principles.md                 the eight principles
+principles.md                 the nine principles
+foundations/system.md         the four layers, the interaction model, the states, the frame rules
+foundations/accessibility.md  what accessible means here, and what the checks enforce
 foundations/tokens.json       colour roles, ink, states, emphasis, spacing, widths, casing, motion, performance
 foundations/glyph-roles.json  role → glyph name in @kud/glyphs
 components/<name>/spec.md     the component, in words
 components/<name>/cases/      <case>.md (input), <case>.80.txt (plain), <case>.80.styled.txt (styled runs)
+patterns/<name>/pattern.md    a pattern: intent, components, frames, states, keyboard, degradation
+patterns/<name>/frames/       ordered whole-screen frames, <frame>.80.txt and <frame>.80.styled.txt
 implementations.json          each kit, the spec version it conforms to, its known gaps, the parity matrix
 docs/parity.md                the parity matrix, generated
 docs/styled-runs.md           the notation styled cases use
