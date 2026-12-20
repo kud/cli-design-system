@@ -1,11 +1,11 @@
 {
-  "spec": "0.4.1",
+  "spec": "0.4.4",
   "implementations": {
     "shui": {
       "repo": "kud/shui",
       "language": "zsh",
       "kind": "shell",
-      "conformsTo": "0.4.1",
+      "conformsTo": "0.4.4",
       "components": ["pill"],
       "knownGaps": [
         "Colours hard-coded as ANSI codes, no truecolour layer: success is 32 where the spec says 79.",
@@ -19,7 +19,7 @@
       "repo": "kud/ink-ui",
       "language": "typescript",
       "kind": "node",
-      "conformsTo": "0.4.1",
+      "conformsTo": "0.4.4",
       "components": ["pill"],
       "knownGaps": [
         "Timeline lacks secret, plan and pending rows, and its fixture copy misses plan-changed.",
