@@ -1,6 +1,6 @@
 # Pill
 
-A short label drawn as one object: the word on a filled ground, between two rounded caps. Status `v0.4.0`, the first component with full conformance cases.
+A short label drawn as one object: the word on a filled ground, between two rounded caps. Status `v0.4.1`, the first component with full conformance cases.
 
 ## Purpose
 
@@ -36,11 +36,11 @@ The fill is the variant's colour role. The ink is chosen per variant in the spec
 | `muted`   | `muted`     | 247     | `black` | a quiet classification                                |
 | `group`   | `group`     | 176     | `black` | a class or grouping                                   |
 
-Ink values are `color.ink` in `tokens.json`: `black` is ANSI 0, `white` is 256-colour index 231 (ANSI 15 at the 16-colour depth).
+Ink values are `color.ink` in `tokens.json`: at 256 colours `black` is index 16 and `white` is index 231; at the 16-colour depth they fall back to ANSI 0 and 15.
 
 Every solid variant takes black ink, because every fill is light enough that black reaches 4.5:1 and white does not: on `error` black is 6.7:1 where white was 3.2:1, on `group` 8.7:1 against 2.4:1, and on `muted` 7.8:1 against 2.7:1. `npm test` checks each ink on its fill (`rules.contrast.pillInk`), with no waiver.
 
-`white` stays in `color.ink` at index 231, not 15, for tones and fills that need a light ink: indices 0 to 15 are the terminal palette, which themes repaint (under Catppuccin Mocha "bright white" 15 is a light grey), while 231 sits in the fixed 6×6×6 colour cube and stays `#FFFFFF` whatever the theme.
+Both inks come from the fixed 6×6×6 colour cube, never the terminal palette: indices 0 to 15 are the palette, which themes repaint. Under Catppuccin Mocha "black" 0 is `#45475A`, which drops `FAILED` on the `error` fill to 2.9:1 (and `muted`, `group` and `accent` under 4:1), and "bright white" 15 is a light grey. Index 16 stays `#000000` and 231 stays `#FFFFFF` whatever the theme, so the ratios `npm test` measures are the ones the reader sees. `white` stays in `color.ink` for tones and fills that need a light ink.
 
 ## Degradation
 

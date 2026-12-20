@@ -3,7 +3,7 @@
 A styled case describes what each cell looks like, not which escape bytes produced it. Two implementations can paint the same cells with differently ordered codes; both pass.
 
 ```
-{fg=79}{/}{fg=0 bg=79}MERGED{/}{fg=79}{/}
+{fg=79}{/}{fg=16 bg=79}MERGED{/}{fg=79}{/}
 ```
 
 - A run opens with `{attrs}` and closes with `{/}`. Text outside a run has no attributes.
