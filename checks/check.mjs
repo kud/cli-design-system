@@ -31,16 +31,33 @@ for (const [a, b] of rules.distinctByLightness) {
   const gap = Math.abs(lightness(colorRoles[a].hex) - lightness(colorRoles[b].hex))
   if (gap < rules.minLightnessGap) fail(`${a} and ${b} differ by L* ${gap.toFixed(1)}, under ${rules.minLightnessGap}`)
 }
+// At 256 colours, indices 0 to 15 are the terminal palette, which themes repaint: a ratio measured on
+// their nominal hex is not what the reader sees. Roles, inks and fills use the fixed 16 to 255.
+const PALETTE = 16
+const cubeHex = (n) => {
+  const level = (v) => (v ? 55 + v * 40 : 0)
+  const rgb = n < 232 ? [Math.floor((n - 16) / 36), Math.floor((n - 16) / 6) % 6, (n - 16) % 6].map(level) : Array(3).fill(8 + (n - 232) * 10)
+  return `#${rgb.map((c) => c.toString(16).padStart(2, "0")).join("")}`.toUpperCase()
+}
+for (const [group, entries] of [["role", colorRoles], ["ink", tokens.color.ink]])
+  for (const [name, value] of Object.entries(entries)) {
+    if (value.ansi256 == null) continue
+    if (value.ansi256 < PALETTE || value.ansi256 > 255) { fail(`${group} ${name}: ansi256 ${value.ansi256} is a palette index (0–15), which themes repaint; use 16–255`); continue }
+    if (group === "ink" && cubeHex(value.ansi256) !== value.hex.toUpperCase()) fail(`ink ${name}: index ${value.ansi256} is ${cubeHex(value.ansi256)}, not ${value.hex}`)
+  }
 for (const state of Object.values(tokens.states)) {
   if (!colorRoles[state.color]) fail(`state colour "${state.color}" is not a colour role`)
   if (state.glyph && !roles.roles[state.glyph]) fail(`state glyph "${state.glyph}" is not a glyph role`)
 }
 
 const RUN_LINE = /^(\{(fg=\d+)?( ?bg=\d+)?( ?b)?\}[^{}]+\{\/\}|[^{}]+)*$/
-const checkRuns = (styled, path) => {
+const checkRuns = (styled, path, depth) => {
   styled.split("\n").forEach((line, i) => {
     const at = `${path}:${i + 1}`
     if (!RUN_LINE.test(line)) return fail(`${at}: not valid run notation`)
+    if (depth === "ansi256")
+      for (const [, attr, n] of line.matchAll(/(fg|bg)=(\d+)/g))
+        if (+n < PALETTE) fail(`${at}: ${attr}=${n} is a palette index (0–15), which themes repaint; use 16–255`)
     const runs = [...line.matchAll(/\{([^}/][^}]*)\}[^{}]*\{\/\}/g)]
     for (let r = 1; r < runs.length; r++)
       if (runs[r][1] === runs[r - 1][1] && runs[r].index === runs[r - 1].index + runs[r - 1][0].length)
@@ -79,7 +96,7 @@ for (const component of readdirSync(new URL("components/", root))) {
     const styledPath = `${dir}${name}.80.styled.txt`
     if (existsSync(new URL(styledPath, root))) {
       const styled = read(styledPath).replace(/\n$/, "")
-      checkRuns(styled, styledPath)
+      checkRuns(styled, styledPath, props.colour)
       if (styled.replace(/\{[^}]*\}/g, "") !== plain.replace(/\n$/, "")) fail(`${styledPath}: its text differs from the plain case`)
     }
   }
@@ -192,7 +209,7 @@ for (const pattern of existsSync(patternsDir) ? readdirSync(patternsDir) : []) {
       const plainFile = `${base}frames/${name}.${columns}.txt`
       if (!existsSync(new URL(plainFile, root))) { fail(`${path}: no plain frame beside it`); continue }
       const styled = text.replace(/\n$/, "")
-      checkRuns(styled, path)
+      checkRuns(styled, path, "ansi256")
       if (styled.replace(/\{[^}]*\}/g, "") !== read(plainFile).replace(/\n$/, "")) fail(`${path}: its text differs from the plain frame`)
       for (const [, , n] of styled.matchAll(/(fg|bg)=(\d+)/g)) if (!paletteIndices.has(+n)) fail(`${path}: index ${n} is not a colour role or an ink`)
       if (name.endsWith("-no-color")) fail(`${path}: a NO_COLOR frame has no styled twin`)

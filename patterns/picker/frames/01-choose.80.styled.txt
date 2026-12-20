@@ -1,4 +1,4 @@
-{b} acme rotate{/}{fg=250} · choose secrets{/}                                          {fg=208}{/}{fg=0 bg=208}PROD{/}{fg=208}{/}
+{b} acme rotate{/}{fg=250} · choose secrets{/}                                          {fg=208}{/}{fg=16 bg=208}PROD{/}{fg=208}{/}
 {fg=247} ────────────────────────────────────────────────────────────────────────────{/}
 {fg=208} ❯{/} {fg=79}●{/}{b} API_TOKEN    94 days   {/}ci, deploy, worker
    {fg=247}○{/} CI_TOKEN     12 days   {fg=250}ci{/}

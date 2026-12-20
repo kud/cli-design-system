@@ -9,10 +9,11 @@ Every text colour role reaches WCAG 2.2 AA, 4.5:1, against the reference backgro
 - The dark ground (`#1E1E2E`) is enforced. The light ground (`#FFFFFF`) is declared and reported, not enforced, until the roles have light values.
 - The three text greys are three distinct steps from the fixed 256-colour grey ramp, never palette index 8, which themes repaint: `secondary` 250 (8.6:1), `muted` 247 (6.1:1), `dim` 245 (4.8:1) on the dark ground.
 - Every pill fill takes black ink: on these fills white stays under 4.5:1.
+- At 256 colours, roles, inks and fills never use indices 0 to 15; they use 16 to 255. Those sixteen are the terminal palette, which themes repaint, so a ratio measured on their nominal hex is not what the reader sees: under Catppuccin Mocha palette 0 is `#45475A`, and black ink drawn from it falls to 2.9:1 on the `error` fill. Black ink is index 16 and white ink index 231, the fixed cube's `#000000` and `#FFFFFF`. The 16-colour depth keeps 0 to 15, since that depth is the palette.
 - A pair under the threshold either fails the check or sits in `rules.contrast.waivers`, named, with its ratio, as an open decision. A waiver that starts passing fails the check too, so it can't outlive its reason.
 - At the 16-colour depth the hues come from the user's own theme, so the spec can't know them. Roles at that depth have to stay readable whatever the hue turns out to be, which is one more reason a glyph and a word always carry the state.
 
-Checked: ratios are computed from the hex values in `tokens.json`.
+Checked: ratios are computed from the hex values in `tokens.json`; every 256-colour index in roles, inks, styled cases and styled frames is 16 to 255; an ink's hex is the fixed value of its index.
 
 ## Colour independence
 
