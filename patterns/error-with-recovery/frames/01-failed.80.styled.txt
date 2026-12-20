@@ -1,3 +1,3 @@
 {fg=203}{/}{b} Rotate failed: DB_PASS is locked by another rotation{/}
-{fg=8}  → run: {/}acme status DB_PASS
-{fg=8}  lock held by deploy since 09:14 · lock_conflict{/}
+{fg=247}  → run: {/}acme status DB_PASS
+{fg=247}  lock held by deploy since 09:14 · lock_conflict{/}
