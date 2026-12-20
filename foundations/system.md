@@ -28,7 +28,7 @@ One vocabulary across every layer, from `foundations/tokens.json`: `done`, `fail
 
 ## Frames
 
-A frame is a whole screen in the same two formats the cases use: `<name>.<columns>.txt`, the plain text, and an optional `<name>.<columns>.styled.txt` in [styled runs](../docs/styled-runs.md). Frames are numbered in the order they appear; `pattern.md` gives the sequence and its branches (`01 → 02 → (03 | 04)`).
+A frame is a whole screen in the same two formats the cases use: `<name>.<columns>.txt`, the plain text, and an optional `<name>.<columns>.styled.txt` in [styled runs](../docs/styled-runs.mdx). Frames are numbered in the order they appear; `pattern.md` gives the sequence and its branches (`01 → 02 → (03 | 04)`).
 
 - **The plain frame is the design.** At most as many columns as its name says, one trailing newline, no trailing spaces.
 - **The styled frame paints the same cells.** Its text equals the plain frame, and every index it uses is a colour role or an ink.

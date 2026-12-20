@@ -1,0 +1,49 @@
+# Pattern frames for the kud.io page, painted from the spec's own frames by
+# showcase/pattern.mjs and labelled "spec render": no kit draws these patterns
+# yet. Each shot switches to a real-kit render once shui and ink-ui have the
+# components the pattern composes. NO_COLOR twins are not shot. The canvas fits
+# the widest frame (77 columns, 13 lines); scripts/trim-shots.zsh then crops each
+# image to its frame so short ones stay narrow on a phone.
+out: docs/shots/patterns
+width: 960
+height: 420
+font_size: 16
+font_family: JetBrainsMono Nerd Font Mono
+padding: 24
+theme: Catppuccin Mocha
+settle: 2s
+shots:
+  - name: error-with-recovery-01-failed
+    command: node showcase/pattern.mjs error-with-recovery 01-failed
+  - name: error-with-recovery-02-misused
+    command: node showcase/pattern.mjs error-with-recovery 02-misused
+  - name: guided-flow-01-confirm
+    command: node showcase/pattern.mjs guided-flow 01-confirm
+  - name: guided-flow-02-running
+    command: node showcase/pattern.mjs guided-flow 02-running
+  - name: guided-flow-03-done
+    command: node showcase/pattern.mjs guided-flow 03-done
+  - name: guided-flow-04-failed
+    command: node showcase/pattern.mjs guided-flow 04-failed
+  - name: picker-01-choose
+    command: node showcase/pattern.mjs picker 01-choose
+  - name: picker-02-cancelled
+    command: node showcase/pattern.mjs picker 02-cancelled
+  - name: receipt-01-changed
+    command: node showcase/pattern.mjs receipt 01-changed
+  - name: receipt-02-nothing-to-do
+    command: node showcase/pattern.mjs receipt 02-nothing-to-do
+  - name: receipt-03-partial
+    command: node showcase/pattern.mjs receipt 03-partial
+  - name: receipt-04-after-full-screen
+    command: node showcase/pattern.mjs receipt 04-after-full-screen
+  - name: status-report-01-report
+    command: node showcase/pattern.mjs status-report 01-report
+  # 40-column frames: what the page shows for patterns wider than 40 at 80, so
+  # they stay legible on a phone.
+  - name: guided-flow-03-done-40
+    command: node showcase/pattern.mjs guided-flow 03-done 40
+  - name: picker-01-choose-40
+    command: node showcase/pattern.mjs picker 01-choose 40
+  - name: receipt-03-partial-40
+    command: node showcase/pattern.mjs receipt 03-partial 40
