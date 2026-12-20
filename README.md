@@ -14,10 +14,10 @@ A specification, not a library. It holds the principles, the tokens and the expe
 
 Two implementations today:
 
-| Kit | Language | Spec version |
-| --- | --- | --- |
-| [shui](https://github.com/kud/shui) | Zsh | in progress |
-| [@kud/ink-ui](https://github.com/kud/ink-ui) | TypeScript, Ink | in progress |
+| Kit                                          | Language        | Spec version |
+| -------------------------------------------- | --------------- | ------------ |
+| [shui](https://github.com/kud/shui)          | Zsh             | in progress  |
+| [@kud/ink-ui](https://github.com/kud/ink-ui) | TypeScript, Ink | in progress  |
 
 Any other toolkit can join by copying the cases and passing them.
 
@@ -44,6 +44,10 @@ docs/parity.md                the parity matrix, generated
 docs/styled-runs.md           the notation styled cases use
 CONTRIBUTING.md               the checklist for writing a command that follows the spec
 ```
+
+## Spec first
+
+This repository is the base and the kits interpret it, never the other way round. Any new kit component, or new variant or behaviour of an existing one, starts here as a spec, its cases and an `implementations.json` entry, tagged; a kit implements it afterwards, against that tag. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Implementing the spec
 
