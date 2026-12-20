@@ -1,0 +1,130 @@
+---
+title: CLI design system
+---
+
+<Hero
+  badge="Spec v0.2.0 · MIT · No runtime"
+  title="CLI design system"
+  tagline="One way to draw a terminal interface. Any toolkit can implement it."
+>
+  <Action href="/projects/cli-design-system/docs" primary>
+    Read the spec →
+  </Action>
+  <Action href="https://github.com/kud/cli-design-system">GitHub ↗</Action>
+</Hero>
+
+<Stats>
+  <Stat value="8" label="Principles" />
+  <Stat value="2" label="Kits" />
+  <Stat value="21" label="Pill cases" />
+  <Stat value="0" label="Runtime dependencies" />
+</Stats>
+
+<Section
+  eyebrow="The idea"
+  title="A spec, not a library"
+  sub="The principles, the tokens and the expected output live here. Each kit implements them in its own language, with its own API. Nothing here is loaded at runtime, and no kit depends on it."
+>
+  <Install label="what a case looks like">
+
+```text
+# components/pill/cases/error-no-color.md
+variant: error
+text: FAILED
+colour: none
+
+# error-no-color.80.txt, the contract
+[FAILED]
+```
+
+  </Install>
+</Section>
+
+<Section
+  eyebrow="Two interpretations"
+  title="shui and ink-ui, one pill"
+  sub="shui draws it in Zsh, @kud/ink-ui in Ink. Different languages, different APIs, the same cells on screen. Both are checked against the same 21 cases."
+>
+
+![The seven pill variants drawn by shui and ink-ui, with Nerd Font caps, in ASCII and without colour](https://raw.githubusercontent.com/kud/cli-design-system/HEAD/docs/shots/pill.png)
+
+  <Install label="shui">
+
+```zsh
+shui pill error FAILED
+```
+
+  </Install>
+
+  <Install label="@kud/ink-ui">
+
+```tsx
+<Pill variant="error">FAILED</Pill>
+```
+
+  </Install>
+</Section>
+
+<Section
+  eyebrow="The first principle"
+  title="The plain text is the design"
+  sub="Write the | cat output first. Bold, dim and hue only reinforce it. So every case pins the plain text before the colour, and every state carries a glyph and a word before a hue."
+>
+  <Install label="the same pill, three ways">
+
+```text
+colour, Nerd Font   ⟨FAILED⟩   white on red, rounded caps
+ASCII glyphs        [FAILED]   red text
+NO_COLOR            [FAILED]   no escape codes at all
+```
+
+  </Install>
+</Section>
+
+<Section eyebrow="What's in it" title="Everything a kit needs to agree on">
+  <Features>
+    <Feature title="Eight principles">
+      From "the plain text is the design" to "performance is part of the
+      design", each with a do and a don't.
+    </Feature>
+    <Feature title="Tokens as values">
+      Colour roles at every depth, ink, spacing, widths, casing, motion and
+      performance budgets, as plain JSON.
+    </Feature>
+    <Feature title="Glyph roles">
+      Which glyph each role draws, by name in @kud/glyphs, the one place glyphs
+      are drawn.
+    </Feature>
+    <Feature title="Component specs">
+      Purpose, anatomy, variants, degradation, do and don't. The pill first.
+    </Feature>
+    <Feature title="Cases, compared as cells">
+      Plain text first, styled runs second. Two kits can emit different escape
+      bytes and both pass.
+    </Feature>
+    <Feature title="A parity matrix">
+      Every component, its counterpart in each kit, and where they still
+      diverge.
+    </Feature>
+  </Features>
+</Section>
+
+<Section eyebrow="Implementing it" title="Copy the cases, make them pass">
+  <Install label="in your kit's repo">
+
+```sh
+# 1. copy tokens and the cases you implement, at a tag
+# 2. record that tag in one place
+# 3. render each case, compare with <case>.80.txt byte for byte
+# 4. optionally decode your output into styled runs and compare those
+```
+
+  </Install>
+</Section>
+
+<CTA
+  href="https://github.com/kud/cli-design-system#implementing-the-spec"
+  title="Writing a terminal UI kit?"
+  sub="Copy the cases, make them pass, and you're the third interpretation."
+  label="How to implement it →"
+/>

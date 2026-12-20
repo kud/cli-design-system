@@ -2,7 +2,7 @@
 
 For anyone writing a command-line tool on a kit that implements this spec. Follow it in order: every line is here because something shipped wrong once.
 
-1. **Read the kit before you write.** List each thing the command draws and map it to a component in [`docs/parity.md`](docs/parity.md).
+1. **Read the kit before you write.** List each thing the command draws and map it to a component in [`docs/parity.mdx`](docs/parity.mdx).
 2. **Nothing hand-drawn.** No `printf "%-20s"`, no raw escape codes, no layout built from `echo`. If no component fits, add one to the kit (docs, example, plain fallback, 40-column behaviour, tests), then use it.
 3. **Pick the surface.** Does it own the screen? Full screen, plus a receipt inline on leaving. Otherwise inline, one rail, always closed.
 4. **Write the plain output first,** then add emphasis by role: the answer bright, context `secondary`, furniture `muted`.
@@ -23,7 +23,7 @@ For anyone writing a command-line tool on a kit that implements this spec. Follo
 - A colour change keeps every text role and pill pair at 4.5:1 on the reference backgrounds ([`foundations/accessibility.md`](foundations/accessibility.md)); a waiver is an open decision, never a fix.
 
 - A change to a case is a change to the contract: bump the minor and say which components moved in the changelog.
-- Run `npm test` before opening a pull request; edit `implementations.json` and run `npm run parity` rather than editing `docs/parity.md`.
+- Run `npm test` before opening a pull request; edit `implementations.json` and run `npm run parity` rather than editing `docs/parity.mdx`.
 
 ## Spec first for every kit component
 
