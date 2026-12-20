@@ -7,6 +7,8 @@ A command-line tool is used by people who can't tell red from green, who read th
 Every text colour role reaches WCAG 2.2 AA, 4.5:1, against the reference background of each ground in `tokens.json` (`color.backgrounds`). Every pill ink reaches 4.5:1 on its fill. `track`, `trackHighlight` and `selection` are surfaces, not text, and are left out.
 
 - The dark ground (`#1E1E2E`) is enforced. The light ground (`#FFFFFF`) is declared and reported, not enforced, until the roles have light values.
+- The three text greys are three distinct steps from the fixed 256-colour grey ramp, never palette index 8, which themes repaint: `secondary` 250 (8.6:1), `muted` 247 (6.1:1), `dim` 245 (4.8:1) on the dark ground.
+- Every pill fill takes black ink: on these fills white stays under 4.5:1.
 - A pair under the threshold either fails the check or sits in `rules.contrast.waivers`, named, with its ratio, as an open decision. A waiver that starts passing fails the check too, so it can't outlive its reason.
 - At the 16-colour depth the hues come from the user's own theme, so the spec can't know them. Roles at that depth have to stay readable whatever the hue turns out to be, which is one more reason a glyph and a word always carry the state.
 

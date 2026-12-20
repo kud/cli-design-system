@@ -1,11 +1,11 @@
 {b}acme rotate{/}  {fg=208}{/}{fg=0 bg=208}PROD{/}{fg=208}{/}
 
-  API_TOKEN  {fg=214}{/}{fg=0 bg=214}STALE{/}{fg=214}{/}  {fg=246}last rotated 94 days ago{/}{fg=8} · 3 services{/}
+  API_TOKEN  {fg=214}{/}{fg=0 bg=214}STALE{/}{fg=214}{/}  {fg=250}last rotated 94 days ago{/}{fg=247} · 3 services{/}
 
-{fg=79}{/} Rotate API_TOKEN on ci, deploy and worker? {fg=246}yes{/}
+{fg=79}{/} Rotate API_TOKEN on ci, deploy and worker? {fg=250}yes{/}
 
-  {fg=79}{/} issue new token               {fg=8}0.8s{/}
-  {fg=79}{/} push to ci, deploy, worker    {fg=8}2.4s{/}
-  {fg=79}{/} revoke old token              {fg=8}0.3s{/}
+  {fg=79}{/} issue new token               {fg=247}0.8s{/}
+  {fg=79}{/} push to ci, deploy, worker    {fg=247}2.4s{/}
+  {fg=79}{/} revoke old token              {fg=247}0.3s{/}
 
-{fg=79}{/} {fg=79}rotated{/}{b}  API_TOKEN on 3 services{/}{fg=8} · next due 20 Mar · acme status{/}
+{fg=79}{/} {fg=79}rotated{/}{b}  API_TOKEN on 3 services{/}{fg=247} · next due 20 Mar · acme status{/}

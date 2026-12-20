@@ -1,6 +1,6 @@
 # Pill
 
-A short label drawn as one object: the word on a filled ground, between two rounded caps. Status `v0.2.0`, the first component with full conformance cases.
+A short label drawn as one object: the word on a filled ground, between two rounded caps. Status `v0.4.0`, the first component with full conformance cases.
 
 ## Purpose
 
@@ -14,11 +14,11 @@ A reference the reader is meant to follow (a ticket key, a repo name) is not a p
 <cap-left><word><cap-right>
 ```
 
-| Part | Value |
-| --- | --- |
-| `cap-left`, `cap-right` | glyph roles `pillCapLeft`, `pillCapRight`, painted in the fill as foreground |
-| `word` | the label, UPPERCASE (`casing.pills`), painted with the ink as foreground on the fill as background |
-| width | `len(word) + 2` in every configuration, so a caller can price it before drawing |
+| Part                    | Value                                                                                               |
+| ----------------------- | --------------------------------------------------------------------------------------------------- |
+| `cap-left`, `cap-right` | glyph roles `pillCapLeft`, `pillCapRight`, painted in the fill as foreground                        |
+| `word`                  | the label, UPPERCASE (`casing.pills`), painted with the ink as foreground on the fill as background |
+| width                   | `len(word) + 2` in every configuration, so a caller can price it before drawing                     |
 
 No trailing newline: a pill is inline and composes inside a line.
 
@@ -26,28 +26,30 @@ No trailing newline: a pill is inline and composes inside a line.
 
 The fill is the variant's colour role. The ink is chosen per variant in the spec, so no implementation has to measure contrast.
 
-| Variant | Fill (role) | ansi256 | Ink | Use |
-| --- | --- | --- | --- | --- |
-| `success` | `success` | 79 | `black` | an event that went well |
-| `error` | `error` | 203 | `white` | an event that failed |
-| `warning` | `warning` | 214 | `black` | needs attention, not broken |
-| `info` | `info` | 117 | `black` | neutral news |
-| `accent` | `accent` | 208 | `black` | the one thing to notice (an environment, a live flag) |
-| `muted` | `muted` | 8 | `white` | a quiet classification |
-| `group` | `group` | 176 | `white` | a class or grouping |
+| Variant   | Fill (role) | ansi256 | Ink     | Use                                                   |
+| --------- | ----------- | ------- | ------- | ----------------------------------------------------- |
+| `success` | `success`   | 79      | `black` | an event that went well                               |
+| `error`   | `error`     | 203     | `black` | an event that failed                                  |
+| `warning` | `warning`   | 214     | `black` | needs attention, not broken                           |
+| `info`    | `info`      | 117     | `black` | neutral news                                          |
+| `accent`  | `accent`    | 208     | `black` | the one thing to notice (an environment, a live flag) |
+| `muted`   | `muted`     | 247     | `black` | a quiet classification                                |
+| `group`   | `group`     | 176     | `black` | a class or grouping                                   |
 
 Ink values are `color.ink` in `tokens.json`: `black` is ANSI 0, `white` is 256-colour index 231 (ANSI 15 at the 16-colour depth).
 
-Why 231 and not 15: indices 0 to 15 are the terminal palette, which themes repaint. Under Catppuccin Mocha, for one, "bright white" 15 is a light grey, and white text on the `error`, `muted` and `group` fills drops below a readable contrast. Index 231 sits in the fixed 6×6×6 colour cube, so the ink stays `#FFFFFF` whatever the theme.
+Every solid variant takes black ink, because every fill is light enough that black reaches 4.5:1 and white does not: on `error` black is 6.7:1 where white was 3.2:1, on `group` 8.7:1 against 2.4:1, and on `muted` 7.8:1 against 2.7:1. `npm test` checks each ink on its fill (`rules.contrast.pillInk`), with no waiver.
+
+`white` stays in `color.ink` at index 231, not 15, for tones and fills that need a light ink: indices 0 to 15 are the terminal palette, which themes repaint (under Catppuccin Mocha "bright white" 15 is a light grey), while 231 sits in the fixed 6×6×6 colour cube and stays `#FFFFFF` whatever the theme.
 
 ## Degradation
 
-| Condition | Output |
-| --- | --- |
-| colour on, Nerd Font glyphs | `<cap>WORD<cap>`, filled |
-| `NO_COLOR`, or colour depth `none` | `[WORD]`, no escape codes at all |
-| ASCII glyph set (no caps available) | `[WORD]`, painted in the fill role as foreground |
-| not a TTY, or `TERM=dumb`, colour not forced | as `NO_COLOR`: `[WORD]` |
+| Condition                                    | Output                                           |
+| -------------------------------------------- | ------------------------------------------------ |
+| colour on, Nerd Font glyphs                  | `<cap>WORD<cap>`, filled                         |
+| `NO_COLOR`, or colour depth `none`           | `[WORD]`, no escape codes at all                 |
+| ASCII glyph set (no caps available)          | `[WORD]`, painted in the fill role as foreground |
+| not a TTY, or `TERM=dumb`, colour not forced | as `NO_COLOR`: `[WORD]`                          |
 
 The plain text keeps the same width (`len + 2`) in every row, so a row laid out for one never shifts in another.
 

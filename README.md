@@ -1,6 +1,6 @@
 <div align="center">
 
-![Spec](https://img.shields.io/badge/spec-v0.3.0-FF8C00?style=flat-square)
+![Spec](https://img.shields.io/badge/spec-v0.4.0-FF8C00?style=flat-square)
 ![No runtime](https://img.shields.io/badge/runtime-none-22C55E?style=flat-square)
 ![MIT](https://img.shields.io/badge/licence-MIT-22C55E?style=flat-square)
 

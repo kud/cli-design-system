@@ -1,1 +1,1 @@
-{fg=8}○{/}{b} Nothing rotated{/}{fg=8} · 3 fresh · acme rotate --all to force{/}
+{fg=247}○{/}{b} Nothing rotated{/}{fg=247} · 3 fresh · acme rotate --all to force{/}
