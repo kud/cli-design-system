@@ -3,7 +3,7 @@ title: CLI design system
 ---
 
 <Hero
-  badge="Spec v0.2.0 · MIT · No runtime"
+  badge="Spec v0.4.0 · MIT · No runtime"
   title="CLI design system"
   tagline="One way to draw a terminal interface. Any toolkit can implement it."
 >
@@ -69,7 +69,7 @@ shui pill error FAILED
   <Install label="the same pill, three ways">
 
 ```text
-Nerd Font  ⟨FAILED⟩  white on red
+Nerd Font  ⟨FAILED⟩  black on red
 ASCII      [FAILED]  red text
 NO_COLOR   [FAILED]  no escape codes
 ```
@@ -77,6 +77,65 @@ NO_COLOR   [FAILED]  no escape codes
   </Install>
 </Section>
 
+<Section
+  eyebrow="Patterns"
+  title="From foundations to whole screens"
+  sub="Four layers, each built only from the one above. A pattern strings components into the screens of one task, in order, with no colour, glyph or layout of its own."
+>
+  <Install label="the four layers">
+
+```text
+foundations
+  colour and glyph roles, grid,
+  motion, budgets, principles
+    │
+    ▼
+components
+  one spec each, pinned by cases
+    │ composed into
+    ▼
+patterns
+  ordered frames, one job each
+    │ instantiated by
+    ▼
+screens
+  real tools, drawn by the kits;
+  never in the spec
+
+every layer: inline or full screen,
+NO_COLOR, no TTY, 40 columns
+```
+
+  </Install>
+</Section>
+
+<Section
+  eyebrow="Five patterns, in draft"
+  title="The screens every tool ends up drawing"
+  sub="Rendered from the spec's own frames, so each is labelled spec render for now. It becomes a real-kit render once shui and ink-ui build its components."
+>
+
+**Guided flow**: confirm, run the steps, leave a receipt.
+
+![Guided flow, spec render: a confirm prompt answered yes, three steps ticked with their timings, then a one-line receipt](https://raw.githubusercontent.com/kud/cli-design-system/HEAD/docs/shots/patterns/guided-flow-03-done.png)
+
+**Status report**: one look at what's healthy and what isn't.
+
+![Status report, spec render: a table of three secrets with their age, services and state, and a summary line naming the fix](https://raw.githubusercontent.com/kud/cli-design-system/HEAD/docs/shots/patterns/status-report-01-report.png)
+
+**Error with recovery**: what failed, why, and the next command.
+
+![Error with recovery, spec render: a failure headline with its reason, the command to run next, and the raw cause in grey](https://raw.githubusercontent.com/kud/cli-design-system/HEAD/docs/shots/patterns/error-with-recovery-01-failed.png)
+
+**Picker**: choose from a list, with the keys on screen.
+
+![Picker, spec render: a full-screen list of three secrets with one ticked, a selection count, and the keys to move, tick, rotate or cancel](https://raw.githubusercontent.com/kud/cli-design-system/HEAD/docs/shots/patterns/picker-01-choose.png)
+
+**Receipt**: one line on what changed and what's left.
+
+![Receipt, spec render: a warning line saying two of three services rotated, which one kept the old token, and the command to finish](https://raw.githubusercontent.com/kud/cli-design-system/HEAD/docs/shots/patterns/receipt-03-partial.png)
+
+</Section>
 <Section eyebrow="What's in it" title="Everything a kit needs to agree on">
   <Features>
     <Feature title="Eight principles">
