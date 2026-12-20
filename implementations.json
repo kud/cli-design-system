@@ -1,17 +1,16 @@
 {
-  "spec": "0.1.0",
+  "spec": "0.2.0",
   "implementations": {
     "shui": {
       "repo": "kud/shui",
       "language": "zsh",
       "kind": "shell",
-      "conformsTo": null,
-      "components": [],
+      "conformsTo": "0.2.0",
+      "components": ["pill"],
       "knownGaps": [
         "Colours hard-coded as ANSI codes, no truecolour layer: success is 32 where the spec says 79.",
         "The orange is named primary; accent is a blue (110) with no counterpart in the spec.",
         "No link, added, removed, track or dim roles; raw hue names (CYAN, MAGENTA, WHITE) exported.",
-        "Pill fills and inks contradict the spec (warning 208, primary 226, success 46, error 196).",
         "Spinner frames hand-typed; NO_MOTION ignored.",
         "On @kud/glyphs 0.4.0."
       ]
@@ -20,11 +19,10 @@
       "repo": "kud/ink-ui",
       "language": "typescript",
       "kind": "node",
-      "conformsTo": null,
-      "components": [],
+      "conformsTo": "0.2.0",
+      "components": ["pill"],
       "knownGaps": [
         "Timeline lacks secret, plan and pending rows, and its fixture copy misses plan-changed.",
-        "Solid pill ink is ANSI 7 (white); the spec says 15.",
         "No usage/help component."
       ]
     }
@@ -32,7 +30,7 @@
   "parity": [
     { "group": "Feedback", "component": "status message", "spec": "planned", "shui": "`shui message <type>`, `shui success\\|error\\|warning\\|info`, `shui muted`", "inkUi": "`StatusMessage`", "notes": "Same shape, different colours (shui hard-codes ANSI 32/31/33/36)." },
     { "group": "Feedback", "component": "badge", "spec": "planned", "shui": "`shui badge`", "inkUi": "`Badge`", "notes": "Colour drift as for status message." },
-    { "group": "Feedback", "component": "pill", "spec": "v0.1.0", "shui": "`shui pill`", "inkUi": "`Pill`", "notes": "Plain output agrees (`[WORD]`); fills and inks contradict. ink-ui adds soft, outline and tonal tones; shui adds aliases (primary, major, minor, patch, danger, done) and raw 0–255 fills." },
+    { "group": "Feedback", "component": "pill", "spec": "v0.2.0", "shui": "`shui pill`", "inkUi": "`Pill`", "notes": "Both pass the cases: fills by role, ink 0 or 231. ink-ui adds soft, outline and tonal tones; shui adds aliases (primary, major, minor, patch, danger, done) and raw 0–255 fills." },
     { "group": "Feedback", "component": "banner", "spec": "planned", "shui": "`shui banner`", "inkUi": "`Banner`", "notes": "" },
     { "group": "Feedback", "component": "alert (boxed, with a body)", "spec": "planned", "shui": "missing", "inkUi": "`Alert`", "notes": "Belongs in the shared vocabulary." },
     { "group": "Feedback", "component": "toast", "spec": "kind-specific", "shui": "missing", "inkUi": "`Toast` (on `LayerHost`)", "notes": "Full-screen only." },

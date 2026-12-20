@@ -9,7 +9,7 @@ export const renderParity = () => {
     "",
     `Generated from \`implementations.json\` (spec ${spec}) by \`npm run parity\`. Edit the JSON, never this file.`,
     "",
-    "Spec status: `v0.1.0` has a full spec and cases; `planned` is shared vocabulary waiting for its spec; `kind-specific` is documented but not required of every implementation; `deprecated` should go.",
+    "Spec status: a version (`v0.2.0`) means a full spec and cases; `planned` is shared vocabulary waiting for its spec; `kind-specific` is documented but not required of every implementation; `deprecated` should go.",
   ]
   for (const group of [...new Set(parity.map((row) => row.group))]) {
     lines.push("", `## ${group}`, "", "| Component | Spec | shui | ink-ui | Divergence |", "| --- | --- | --- | --- | --- |")

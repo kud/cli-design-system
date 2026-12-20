@@ -1,6 +1,6 @@
 # Pill
 
-A short label drawn as one object: the word on a filled ground, between two rounded caps. Status `v0.1.0`, the first component with full conformance cases.
+A short label drawn as one object: the word on a filled ground, between two rounded caps. Status `v0.2.0`, the first component with full conformance cases.
 
 ## Purpose
 
@@ -36,7 +36,9 @@ The fill is the variant's colour role. The ink is chosen per variant in the spec
 | `muted` | `muted` | 8 | `white` | a quiet classification |
 | `group` | `group` | 176 | `white` | a class or grouping |
 
-Ink values are `color.ink` in `tokens.json`: `black` is ANSI 0, `white` is ANSI 15.
+Ink values are `color.ink` in `tokens.json`: `black` is ANSI 0, `white` is 256-colour index 231 (ANSI 15 at the 16-colour depth).
+
+Why 231 and not 15: indices 0 to 15 are the terminal palette, which themes repaint. Under Catppuccin Mocha, for one, "bright white" 15 is a light grey, and white text on the `error`, `muted` and `group` fills drops below a readable contrast. Index 231 sits in the fixed 6×6×6 colour cube, so the ink stays `#FFFFFF` whatever the theme.
 
 ## Degradation
 
@@ -48,7 +50,7 @@ Ink values are `color.ink` in `tokens.json`: `black` is ANSI 0, `white` is ANSI 
 
 The plain text keeps the same width (`len + 2`) in all three, so a row laid out for one never shifts in another.
 
-## Not in v0.1.0
+## Not yet specified
 
 Declared, not yet specified: tones (`soft`, `outline`, `tonal`), light ground, truecolour and 16-colour cases. They land as cases in later versions.
 
