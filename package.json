@@ -8,8 +8,9 @@
   "scripts": {
     "test": "node checks/check.mjs",
     "parity": "node checks/parity.mjs",
-    "shots": "cli-shots",
-    "showcase": "zsh scripts/shui.zsh && node showcase/pill.mjs"
+    "shots": "cli-shots && npm run --silent shots:patterns",
+    "showcase": "zsh scripts/shui.zsh && node showcase/pill.mjs",
+    "shots:patterns": "cli-shots --spec scripts/shots-patterns.yml && zsh scripts/trim-shots.zsh docs/shots/patterns"
   },
   "devDependencies": {
     "@kud/glyphs": "^0.6.0",
