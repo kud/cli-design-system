@@ -37,7 +37,9 @@ The reader stays here only as long as it takes to pick. One cursor row, selectio
 
 `01-choose-no-color` is its `NO_COLOR` twin.
 
-Accent marks two things on this screen, never more: the pointer and a production pill. A list whose rows carry an environment fills the pill on the cursor row only (the [pill's](../../components/pill/spec.md) adjacent-rows rule); the other rows show the word bold, and a non-production environment is `muted` text. A group heading that says secrets were exposed is in `error`, the same role the list view uses for them. On a bar-framed screen the title, step indicator and key hints follow the bar pair (`bar`, `barMuted`) in [the system's Bars rule](../../foundations/system.md#interaction-model). On `enter` the picker hands over to a guided flow instead of `02-cancelled`.
+Accent marks two things on this screen, never more: the pointer and a production pill. A list whose rows carry an environment fills the pill on the cursor row only (the [pill's](../../components/pill/spec.md) adjacent-rows rule); the other rows show the word in inked bold (`text`, an explicit foreground), and a non-production environment is `muted` text. A group heading that says secrets were exposed is in `error`, the same role the list view uses for them. On a bar-framed screen the title, step indicator and key hints follow the bar pair (`bar`, `barMuted`) in [the system's Bars rule](../../foundations/system.md#interaction-model).
+
+On `enter` the picker hands over to a guided flow instead of `02-cancelled`.
 
 ## Keyboard
 
