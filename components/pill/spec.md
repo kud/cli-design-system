@@ -6,6 +6,8 @@ A short label drawn as one object: the word on a filled ground, between two roun
 
 Reach for a pill when the word **is** the information and should read as a single object rather than more prose: an event that just happened to the thing (`MERGED`, `FAILED`, `NEW`) or the class it belongs to (`EPIC`, `PROD`).
 
+An environment is a pill only when it is production: `PROD` takes the `accent` pill, the one thing to notice. Every other environment (`QA`, `STAGING`, `DEV`) is upper-case text in `muted`, not a pill, `muted` or otherwise: a fill says "look", and a non-production environment is context. There is no quieter pill than `muted`: a darker grey fill (240, say) is not a variant.
+
 A reference the reader is meant to follow (a ticket key, a repo name) is not a pill. Leave it dim: a fill gives a breadcrumb a weight it hasn't earned, and once everything is a pill none of them is.
 
 ## Anatomy
@@ -30,7 +32,7 @@ The fill is the variant's colour role. The ink is chosen per variant in the spec
 | --------- | ----------- | ------- | ------- | ----------------------------------------------------- |
 | `success` | `success`   | 79      | `black` | an event that went well                               |
 | `error`   | `error`     | 203     | `black` | an event that failed                                  |
-| `warning` | `warning`   | 214     | `black` | needs attention, not broken                           |
+| `warning` | `warning`   | 220     | `black` | needs attention, not broken                           |
 | `info`    | `info`      | 117     | `black` | neutral news                                          |
 | `accent`  | `accent`    | 208     | `black` | the one thing to notice (an environment, a live flag) |
 | `muted`   | `muted`     | 247     | `black` | a quiet classification                                |
@@ -62,7 +64,8 @@ Declared, not yet specified: tones (`soft`, `outline`, `tonal`), light ground, t
 - Do: one solid pill per row at most, for the row's news.
 - Do: let the word carry the meaning; it must still read under `NO_COLOR`.
 - Don't: two pills that differ only by colour (`[OK]` in green, `[OK]` in red). The state collision check fails this.
-- Don't: stack solid pills on adjacent rows of a list. They merge into one slab and the eye reads a block, not two tags. Keep the fill for the cursor row and use bold elsewhere.
+- Don't: stack solid pills on adjacent rows of a list. They merge into one slab and the eye reads a block, not two tags. Keep the fill for the cursor row and use bold elsewhere: the same word, upper case and bold, padded to the pill's width (`len + 2`) so the column doesn't shift as the cursor moves.
+- Don't: a pill for a non-production environment. It is `muted` upper-case text (see Purpose).
 - Don't: a raw colour number or hue name as the variant. Variants are roles.
 
 ## Cases
