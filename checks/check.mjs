@@ -47,6 +47,13 @@ for (const [group, entries] of [["role", colorRoles], ["ink", tokens.color.ink]]
     if (value.ansi256 < PALETTE || value.ansi256 > 255) { fail(`${group} ${name}: ansi256 ${value.ansi256} is a palette index (0–15), which themes repaint; use 16–255`); continue }
     if (group === "ink" && cubeHex(value.ansi256) !== value.hex.toUpperCase()) fail(`ink ${name}: index ${value.ansi256} is ${cubeHex(value.ansi256)}, not ${value.hex}`)
   }
+// Inked bold has to name a real foreground: an ink that falls back to the default (SGR 39) is repainted by a terminal's bold colour.
+const inkedBold = tokens.emphasis.inkedBold
+if (inkedBold) {
+  const ink = colorRoles[inkedBold.defaultInk]
+  if (!ink) fail(`emphasis.inkedBold.defaultInk "${inkedBold.defaultInk}" is not a colour role`)
+  else if (ink.ansi256 == null || ink.ansi16 == null) fail(`emphasis.inkedBold.defaultInk "${inkedBold.defaultInk}" needs an ansi256 and an ansi16 index: a missing one falls back to SGR 39, which a terminal's bold colour repaints`)
+}
 for (const state of Object.values(tokens.states)) {
   if (!colorRoles[state.color]) fail(`state colour "${state.color}" is not a colour role`)
   if (state.glyph && !roles.roles[state.glyph]) fail(`state glyph "${state.glyph}" is not a glyph role`)
