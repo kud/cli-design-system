@@ -1,6 +1,6 @@
 {
   "name": "cli-design-system",
-  "version": "0.5.1",
+  "version": "0.5.2",
   "private": true,
   "description": "A CLI design system: principles, tokens and conformance cases that terminal UI kits implement.",
   "license": "MIT",
