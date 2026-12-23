@@ -1,6 +1,6 @@
 {b}acme rotate{/}  {fg=208}{/}{fg=16 bg=208}PROD{/}{fg=208}{/}
 
-  API_TOKEN  {fg=214}{/}{fg=16 bg=214}STALE{/}{fg=214}{/}  {fg=250}last rotated 94 days ago{/}{fg=247} · 3 services{/}
+  API_TOKEN  {fg=220}{/}{fg=16 bg=220}STALE{/}{fg=220}{/}  {fg=250}last rotated 94 days ago{/}{fg=247} · 3 services{/}
 
 {fg=79}{/} Rotate API_TOKEN on ci, deploy and worker? {fg=250}yes{/}
 

@@ -24,7 +24,7 @@ The reader stays here only as long as it takes to pick. One cursor row, selectio
 | `full-screen-page` | the alternate screen and its frame |
 | `heading-tiers`, `pill` | the command, what is being chosen, the environment |
 | `divider` | the rules above the list and above the footer |
-| `multiple-choice` | the list: pointer on the cursor row, `●` ticked, `○` not |
+| `multiple-choice` | the list: pointer (`accent`) and bold on the cursor row only, `●` (`success`) ticked, `○` (`muted`) not; a secondary column (a provider, an owner) in `secondary` |
 | `key-hints-footer` | the keys, declared, never invented per tool |
 | `receipt` | the inline line left after leaving |
 
@@ -35,7 +35,9 @@ The reader stays here only as long as it takes to pick. One cursor row, selectio
 | `01-choose` | one of three ticked, cursor on it | 1 `heading-tiers`, 2 `divider`, 3–5 `multiple-choice`, 9 `divider`, 10 `key-hints-footer` |
 | `02-cancelled` | the line left inline after `esc` | 1 `receipt` |
 
-`01-choose-no-color` is its `NO_COLOR` twin. On `enter` the picker hands over to a guided flow instead of `02-cancelled`.
+`01-choose-no-color` is its `NO_COLOR` twin.
+
+Accent marks two things on this screen, never more: the pointer and a production pill. A list whose rows carry an environment fills the pill on the cursor row only (the [pill's](../../components/pill/spec.md) adjacent-rows rule); the other rows show the word bold, and a non-production environment is `muted` text. A group heading that says secrets were exposed is in `error`, the same role the list view uses for them. On a bar-framed screen the title, step indicator and key hints follow the bar pair (`bar`, `barMuted`) in [the system's Bars rule](../../foundations/system.md#interaction-model). On `enter` the picker hands over to a guided flow instead of `02-cancelled`.
 
 ## Keyboard
 

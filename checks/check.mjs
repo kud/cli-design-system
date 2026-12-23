@@ -30,6 +30,8 @@ const { roles: colorRoles, rules } = tokens.color
 for (const [a, b] of rules.distinctByLightness) {
   const gap = Math.abs(lightness(colorRoles[a].hex) - lightness(colorRoles[b].hex))
   if (gap < rules.minLightnessGap) fail(`${a} and ${b} differ by L* ${gap.toFixed(1)}, under ${rules.minLightnessGap}`)
+  // At 16 colours the hues are the theme's, so lightness can't be measured: the pair must at least not share an index.
+  if (colorRoles[a].ansi16 === colorRoles[b].ansi16) fail(`${a} and ${b} share ansi16 ${colorRoles[a].ansi16}, so the 16-colour depth draws them alike`)
 }
 // At 256 colours, indices 0 to 15 are the terminal palette, which themes repaint: a ratio measured on
 // their nominal hex is not what the reader sees. Roles, inks and fills use the fixed 16 to 255.
@@ -45,6 +47,13 @@ for (const [group, entries] of [["role", colorRoles], ["ink", tokens.color.ink]]
     if (value.ansi256 < PALETTE || value.ansi256 > 255) { fail(`${group} ${name}: ansi256 ${value.ansi256} is a palette index (0–15), which themes repaint; use 16–255`); continue }
     if (group === "ink" && cubeHex(value.ansi256) !== value.hex.toUpperCase()) fail(`ink ${name}: index ${value.ansi256} is ${cubeHex(value.ansi256)}, not ${value.hex}`)
   }
+// Inked bold has to name a real foreground: an ink that falls back to the default (SGR 39) is repainted by a terminal's bold colour.
+const inkedBold = tokens.emphasis.inkedBold
+if (inkedBold) {
+  const ink = colorRoles[inkedBold.defaultInk]
+  if (!ink) fail(`emphasis.inkedBold.defaultInk "${inkedBold.defaultInk}" is not a colour role`)
+  else if (ink.ansi256 == null || ink.ansi16 == null) fail(`emphasis.inkedBold.defaultInk "${inkedBold.defaultInk}" needs an ansi256 and an ansi16 index: a missing one falls back to SGR 39, which a terminal's bold colour repaints`)
+}
 for (const state of Object.values(tokens.states)) {
   if (!colorRoles[state.color]) fail(`state colour "${state.color}" is not a colour role`)
   if (state.glyph && !roles.roles[state.glyph]) fail(`state glyph "${state.glyph}" is not a glyph role`)
@@ -120,6 +129,13 @@ const pairs = []
 for (const [ground, bg] of Object.entries(tokens.color.backgrounds))
   for (const [role, value] of Object.entries(colorRoles))
     if (!contrastRule.nonText.includes(role)) pairs.push({ pair: `${role} on ${ground}`, ratio: contrast(value.hex, bg.hex), enforced: bg.enforced, ground })
+// A full-screen bar draws its text on track: measure it on track's hex and on the fixed value of its 256-colour index.
+const track = colorRoles.track
+for (const role of contrastRule.onTrack ?? []) {
+  if (!colorRoles[role]) { fail(`contrast.onTrack names "${role}", which is not a colour role`); continue }
+  for (const ground of new Set([track.hex.toUpperCase(), cubeHex(track.ansi256)]))
+    pairs.push({ pair: `${role} on track ${ground}`, ratio: contrast(colorRoles[role].hex, ground), enforced: true })
+}
 for (const [fill, ink] of Object.entries(contrastRule.pillInk))
   pairs.push({ pair: `${ink} on ${fill} (pill)`, ratio: contrast(tokens.color.ink[ink].hex, colorRoles[fill].hex), enforced: true })
 const pending = {}
