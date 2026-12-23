@@ -1,6 +1,6 @@
 # Parity
 
-Generated from `implementations.json` (spec 0.5.0) by `npm run parity`. Edit the JSON, never this file.
+Generated from `implementations.json` (spec 0.5.2) by `npm run parity`. Edit the JSON, never this file.
 
 Spec status: a version (`v0.2.0`) means a full spec and cases; `planned` is shared vocabulary waiting for its spec; `kind-specific` is documented but not required of every implementation; `deprecated` should go. Accessibility lists each kit's known gaps against [`foundations/accessibility.md`](../foundations/accessibility.md); `not audited` means nobody has checked yet.
 
