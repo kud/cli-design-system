@@ -64,7 +64,7 @@ Declared, not yet specified: tones (`soft`, `outline`, `tonal`), light ground, t
 - Do: one solid pill per row at most, for the row's news.
 - Do: let the word carry the meaning; it must still read under `NO_COLOR`.
 - Don't: two pills that differ only by colour (`[OK]` in green, `[OK]` in red). The state collision check fails this.
-- Don't: stack solid pills on adjacent rows of a list. They merge into one slab and the eye reads a block, not two tags. Keep the fill for the cursor row and use bold elsewhere: the same word, upper case and bold, padded to the pill's width (`len + 2`) so the column doesn't shift as the cursor moves.
+- Don't: stack solid pills on adjacent rows of a list. They merge into one slab and the eye reads a block, not two tags. Keep the fill for the cursor row and use inked bold elsewhere: the same word, upper case, bold in the `text` role with an explicit foreground (`emphasis.inkedBold`, never bare bold, which a terminal's bold colour may repaint to look like the accent), padded to the pill's width (`len + 2`) so the column doesn't shift as the cursor moves.
 - Don't: a pill for a non-production environment. It is `muted` upper-case text (see Purpose).
 - Don't: a raw colour number or hue name as the variant. Variants are roles.
 
