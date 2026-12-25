@@ -1,12 +1,12 @@
 {
-  "spec": "0.5.2",
+  "spec": "0.6.0",
   "implementations": {
     "shui": {
       "repo": "kud/shui",
       "language": "zsh",
       "kind": "shell",
       "conformsTo": "0.4.4",
-      "components": ["pill"],
+      "components": ["pill", "timeline"],
       "knownGaps": [
         "Colours hard-coded as ANSI codes, no truecolour layer: success is 32 where the spec says 79.",
         "The orange is named primary; accent is a blue (110) with no counterpart in the spec.",
@@ -20,9 +20,8 @@
       "language": "typescript",
       "kind": "node",
       "conformsTo": "0.4.4",
-      "components": ["pill"],
+      "components": ["pill", "timeline"],
       "knownGaps": [
-        "Timeline lacks secret, plan and pending rows, and its fixture copy misses plan-changed.",
         "No usage/help component."
       ]
     }
@@ -69,7 +68,7 @@
     { "group": "Input", "component": "command palette, filter bar", "spec": "kind-specific", "shui": "missing", "inkUi": "`CommandPalette`, `FilterBar`", "notes": "", "accessibility": "not audited" },
     { "group": "Input", "component": "switch, toggle", "spec": "planned", "shui": "missing", "inkUi": "`Switch`, `Toggle`, `ToggleSwitch`", "notes": "", "accessibility": "not audited" },
     { "group": "Motion", "component": "spinner", "spec": "planned", "shui": "`shui spinner`, `shui loader`", "inkUi": "`Spinner`", "notes": "shui hand-types its frames; ink-ui takes them from a library.", "accessibility": "shui: ignores NO_MOTION and has no non-TTY check." },
-    { "group": "Motion", "component": "timeline", "spec": "planned", "shui": "`shui timeline`", "inkUi": "`createTimeline`", "notes": "Shared fixtures exist; ink-ui lacks secret, plan and pending rows. Moves here next.", "accessibility": "shui: its spinner ignores NO_MOTION." },
+    { "group": "Motion", "component": "timeline", "spec": "v0.6.0", "shui": "`shui timeline`", "inkUi": "`createTimeline`", "notes": "Both kits implement `start`, `step`, `note`, `confirm`, `secret`, `plan`, `end`, `id:Label` and pending rows, and pass all 12 plain cases byte for byte. Mid-run `skipped` entry is newly specified in v0.6.0; styled-run cases are pending.", "accessibility": "shui: its spinner ignores NO_MOTION." },
     { "group": "Motion", "component": "task steps", "spec": "planned", "shui": "`shui task-start\\|task-done`, step counter", "inkUi": "missing", "notes": "Overlaps the timeline; candidate for retirement.", "accessibility": "not audited" },
     { "group": "Motion", "component": "skeleton rows", "spec": "planned", "shui": "missing", "inkUi": "`SkeletonBar`, `SkeletonRows`", "notes": "", "accessibility": "not audited" },
     { "group": "Motion", "component": "loading screen", "spec": "kind-specific", "shui": "missing", "inkUi": "`LoadingScreen`", "notes": "", "accessibility": "not audited" },
