@@ -1,5 +1,5 @@
 {
-  "spec": "0.8.0",
+  "spec": "0.9.0",
   "implementations": {
     "shui": {
       "repo": "kud/shui",
@@ -11,7 +11,8 @@
         "row",
         "kv",
         "list",
-        "tally"
+        "tally",
+        "timeline"
       ],
       "knownGaps": [
         "Colours hard-coded as ANSI codes, no truecolour layer: success is 32 where the spec says 79.",
@@ -39,10 +40,10 @@
         "help",
         "grid",
         "split-pane",
-        "confirm-dialog"
+        "confirm-dialog",
+        "timeline"
       ],
       "knownGaps": [
-        "Timeline lacks secret, plan and pending rows, and its fixture copy misses plan-changed.",
         "The command palette draws descriptions, trails, the counter and its rules with the terminal's faint attribute, not the muted and dim roles.",
         "No streaming report row: `SelectableRow` is a cursor row in a list.",
         "Tabs draws the warning with the Nerd Font glyph in every glyph set but ASCII."
@@ -431,10 +432,10 @@
     {
       "group": "Motion",
       "component": "timeline",
-      "spec": "planned",
+      "spec": "v0.9.0",
       "shui": "`shui timeline`",
       "inkUi": "`createTimeline`",
-      "notes": "Shared fixtures exist; ink-ui lacks secret, plan and pending rows. Moves here next.",
+      "notes": "Both kits implement `start`, `step`, `note`, `confirm`, `secret`, `plan`, `end`, `id:Label` and pending rows, and pass all 12 plain cases byte for byte. Mid-run `skipped` entry is newly specified in v0.9.0; styled-run cases are pending.",
       "accessibility": "shui: its spinner ignores NO_MOTION."
     },
     {

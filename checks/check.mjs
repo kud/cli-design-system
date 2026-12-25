@@ -99,8 +99,18 @@ for (const component of readdirSync(new URL("components/", root))) {
     const plainPath = `${dir}${name}.${columns}.txt`
     if (!existsSync(new URL(plainPath, root))) { fail(`${plainPath}: missing`); continue }
     const plain = read(plainPath)
+    const unwrapped = new Set(
+      (props["unwrapped-lines"] ?? "")
+        .split(",")
+        .map((s) => s.trim())
+        .filter(Boolean)
+        .map((s) => {
+          if (!/^[1-9]\d*$/.test(s)) fail(`${dir}${file}: unwrapped-lines must list 1-based line numbers, got "${s}"`)
+          return +s
+        }),
+    )
     plain.replace(/\n$/, "").split("\n").forEach((line, i) => {
-      if ([...line].length > +columns) fail(`${plainPath}:${i + 1}: ${[...line].length} columns, the case says ${columns}`)
+      if (!unwrapped.has(i + 1) && [...line].length > +columns) fail(`${plainPath}:${i + 1}: ${[...line].length} columns, the case says ${columns}`)
     })
     if (!plain.endsWith("\n") || plain.endsWith("\n\n")) fail(`${plainPath}: must end with exactly one newline`)
     checkPlainLines(plain, plainPath)
