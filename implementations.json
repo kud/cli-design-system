@@ -1,18 +1,19 @@
 {
-  "spec": "0.6.0",
+  "spec": "0.7.0",
   "implementations": {
     "shui": {
       "repo": "kud/shui",
       "language": "zsh",
       "kind": "shell",
       "conformsTo": "0.4.4",
-      "components": ["pill"],
+      "components": ["pill", "row"],
       "knownGaps": [
         "Colours hard-coded as ANSI codes, no truecolour layer: success is 32 where the spec says 79.",
         "The orange is named primary; accent is a blue (110) with no counterpart in the spec.",
         "No link, added, removed, track or dim roles; raw hue names (CYAN, MAGENTA, WHITE) exported.",
         "Spinner frames hand-typed; NO_MOTION ignored.",
-        "On @kud/glyphs 0.4.0."
+        "On @kud/glyphs 0.4.0.",
+        "`shui tabs` draws the strip only: no collapsed form."
       ]
     },
     "ink-ui": {
@@ -20,11 +21,13 @@
       "language": "typescript",
       "kind": "node",
       "conformsTo": "0.4.4",
-      "components": ["pill", "command-palette"],
+      "components": ["pill", "command-palette", "tabs"],
       "knownGaps": [
         "Timeline lacks secret, plan and pending rows, and its fixture copy misses plan-changed.",
         "The command palette draws descriptions, trails, the counter and its rules with the terminal's faint attribute, not the muted and dim roles.",
-        "No usage/help component."
+        "No usage/help component.",
+        "No streaming report row: `SelectableRow` is a cursor row in a list.",
+        "Tabs draws the warning with the Nerd Font glyph in every glyph set but ASCII."
       ]
     }
   },
@@ -44,14 +47,14 @@
     { "group": "Layout", "component": "box, panel", "spec": "planned", "shui": "`shui box`", "inkUi": "`Panel`", "notes": "", "accessibility": "not audited" },
     { "group": "Layout", "component": "record card", "spec": "planned", "shui": "`shui headline\\|lead\\|fields`", "inkUi": "`Card`", "notes": "shui's card is richer: headline with live spinner, lead, pills.", "accessibility": "not audited" },
     { "group": "Layout", "component": "full-screen page", "spec": "kind-specific", "shui": "`shui screen`", "inkUi": "`Page`", "notes": "Both leave a receipt on exit.", "accessibility": "not audited" },
-    { "group": "Layout", "component": "tabs", "spec": "planned", "shui": "`shui tabs`", "inkUi": "`Tabs`, `useTabs`", "notes": "", "accessibility": "not audited" },
+    { "group": "Layout", "component": "tabs", "spec": "v0.7.0", "shui": "partial: `shui tabs`, the strip only", "inkUi": "`Tabs`, `useTabs`", "notes": "v0.7.0 specifies the collapsed form: the active tab between arrows, its place, and the hidden tabs that warn. ink-ui measures the strip and collapses; `shui tabs` does not. ink-ui also folds icon tabs first, which is kind-specific.", "accessibility": "Spec: collapsed, a hidden tab's warning is a glyph and a number beside its label, never a colour alone; under NO_COLOR the active tab is told by the rule under it." },
     { "group": "Layout", "component": "columns", "spec": "planned", "shui": "partial: column markup inside `shui multiselect`", "inkUi": "`Columns`", "notes": "shui has no general columns layout.", "accessibility": "not audited" },
     { "group": "Layout", "component": "scroll view", "spec": "kind-specific", "shui": "missing", "inkUi": "`ScrollView`", "notes": "", "accessibility": "not audited" },
     { "group": "Layout", "component": "layers, modal", "spec": "kind-specific", "shui": "missing", "inkUi": "`LayerHost`, `Layer`", "notes": "", "accessibility": "not audited" },
     { "group": "Layout", "component": "key hints footer, key legend", "spec": "planned", "shui": "partial: inside the picker only", "inkUi": "`FooterHints`, `KeyHelp`, `KeyLegend`", "notes": "", "accessibility": "not audited" },
     { "group": "Layout", "component": "help, usage", "spec": "planned", "shui": "`shui usage` (byte-pinned fixtures)", "inkUi": "missing", "notes": "Its fixtures move here next.", "accessibility": "not audited" },
     { "group": "Data", "component": "table", "spec": "planned", "shui": "`shui table`", "inkUi": "`Table`, `useTable`", "notes": "", "accessibility": "not audited" },
-    { "group": "Data", "component": "row", "spec": "planned", "shui": "`shui row`", "inkUi": "`SelectableRow`", "notes": "", "accessibility": "not audited" },
+    { "group": "Data", "component": "row", "spec": "v0.7.0", "shui": "`shui row`", "inkUi": "missing", "notes": "A streaming report row: tag, name, detail, and the fix on its own line. Wraps at a word with a hanging indent; under 60 columns the fix moves under the name. ink-ui's `SelectableRow` is a cursor row in a list, a different component.", "accessibility": "Spec: the tag is a word or a state glyph, the colour only repeats it; nothing is cut, and a command to copy is never broken across lines." },
     { "group": "Data", "component": "key-value fields", "spec": "planned", "shui": "`shui fields`", "inkUi": "`KeyValue`", "notes": "Next after pill.", "accessibility": "not audited" },
     { "group": "Data", "component": "ordered and unordered list", "spec": "planned", "shui": "missing", "inkUi": "`OrderedList`, `UnorderedList`", "notes": "", "accessibility": "not audited" },
     { "group": "Data", "component": "progress bar", "spec": "planned", "shui": "`shui progress`", "inkUi": "`ProgressBar`", "notes": "", "accessibility": "not audited" },

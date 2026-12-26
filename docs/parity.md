@@ -1,6 +1,6 @@
 # Parity
 
-Generated from `implementations.json` (spec 0.6.0) by `npm run parity`. Edit the JSON, never this file.
+Generated from `implementations.json` (spec 0.7.0) by `npm run parity`. Edit the JSON, never this file.
 
 Spec status: a version (`v0.2.0`) means a full spec and cases; `planned` is shared vocabulary waiting for its spec; `kind-specific` is documented but not required of every implementation; `deprecated` should go. Accessibility lists each kit's known gaps against [`foundations/accessibility.md`](../foundations/accessibility.md); `not audited` means nobody has checked yet.
 
@@ -28,7 +28,7 @@ Spec status: a version (`v0.2.0`) means a full spec and cases; `planned` is shar
 | box, panel | planned | `shui box` | `Panel` |  | not audited |
 | record card | planned | `shui headline\|lead\|fields` | `Card` | shui's card is richer: headline with live spinner, lead, pills. | not audited |
 | full-screen page | kind-specific | `shui screen` | `Page` | Both leave a receipt on exit. | not audited |
-| tabs | planned | `shui tabs` | `Tabs`, `useTabs` |  | not audited |
+| tabs | v0.7.0 | partial: `shui tabs`, the strip only | `Tabs`, `useTabs` | v0.7.0 specifies the collapsed form: the active tab between arrows, its place, and the hidden tabs that warn. ink-ui measures the strip and collapses; `shui tabs` does not. ink-ui also folds icon tabs first, which is kind-specific. | Spec: collapsed, a hidden tab's warning is a glyph and a number beside its label, never a colour alone; under NO_COLOR the active tab is told by the rule under it. |
 | columns | planned | partial: column markup inside `shui multiselect` | `Columns` | shui has no general columns layout. | not audited |
 | scroll view | kind-specific | missing | `ScrollView` |  | not audited |
 | layers, modal | kind-specific | missing | `LayerHost`, `Layer` |  | not audited |
@@ -40,7 +40,7 @@ Spec status: a version (`v0.2.0`) means a full spec and cases; `planned` is shar
 | Component | Spec | shui | ink-ui | Divergence | Accessibility |
 | --- | --- | --- | --- | --- | --- |
 | table | planned | `shui table` | `Table`, `useTable` |  | not audited |
-| row | planned | `shui row` | `SelectableRow` |  | not audited |
+| row | v0.7.0 | `shui row` | missing | A streaming report row: tag, name, detail, and the fix on its own line. Wraps at a word with a hanging indent; under 60 columns the fix moves under the name. ink-ui's `SelectableRow` is a cursor row in a list, a different component. | Spec: the tag is a word or a state glyph, the colour only repeats it; nothing is cut, and a command to copy is never broken across lines. |
 | key-value fields | planned | `shui fields` | `KeyValue` | Next after pill. | not audited |
 | ordered and unordered list | planned | missing | `OrderedList`, `UnorderedList` |  | not audited |
 | progress bar | planned | `shui progress` | `ProgressBar` |  | not audited |

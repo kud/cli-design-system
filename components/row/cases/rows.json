@@ -1,0 +1,10 @@
+{
+  "fits": { "variant": "success", "tag": "added", "name": "API_TOKEN", "detail": "stored in the vault" },
+  "wrapped": { "variant": "success", "tag": "added", "name": "API_TOKEN", "detail": "stored in the vault, where it has always been and will stay" },
+  "fix": { "variant": "warning", "tag": "missing", "name": "DB_PASSWORD", "detail": "not in the vault", "fixes": ["run: acme secrets add DB_PASSWORD"] },
+  "fix-two": { "variant": "warning", "tag": "differs", "name": "DB_HOST", "detail": "vault and file disagree", "fixes": ["run: acme secrets diff DB_HOST", "then keep one with acme secrets pull or push"] },
+  "narrow-fix": { "variant": "warning", "tag": "missing", "name": "DB_USER", "detail": "not in the vault", "fixes": ["run: acme secrets add DB_USER"], "tagWidth": 7, "nameWidth": 12 },
+  "narrow-fix-ascii": { "variant": "warning", "tag": "missing", "name": "DB_USER", "detail": "not in the vault", "fixes": ["run: acme secrets add DB_USER"], "tagWidth": 7, "nameWidth": 12 },
+  "narrow-wrapped": { "variant": "success", "tag": "added", "name": "API_TOKEN", "detail": "stored in the vault, where it has always been and will stay", "tagWidth": 7, "nameWidth": 12 },
+  "narrow-under": { "variant": "warning", "tag": "missing", "name": "DB_USER", "detail": "not in the vault", "fixes": ["run: acme secrets push"] }
+}
