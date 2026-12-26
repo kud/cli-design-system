@@ -1,0 +1,17 @@
+{
+  "tool": "acme",
+  "commands": [
+    { "name": "deploy", "group": "daily", "description": "Ship the current branch to an environment" },
+    { "name": "logs", "group": "daily", "description": "Follow a service's output" },
+    { "name": "changelog", "group": "release", "description": "What changed since the last release" },
+    { "name": "publish", "group": "release", "description": "Tag a release, then push the packages, the images and the notes to every registry" },
+    { "name": "rollback", "group": "release", "description": "Return an environment to its previous release" },
+    { "name": "login", "group": "config", "path": "account", "description": "Sign in to acme" },
+    { "name": "tokens", "group": "config", "path": "account", "description": "List, create and revoke access tokens" },
+    { "name": "proxy", "group": "config", "path": "network", "description": "Route requests through a proxy" },
+    { "name": "audit", "group": "tools", "description": "Who changed what, and when", "keywords": ["log", "history"] },
+    { "name": "doctor", "group": "tools", "description": "Check the local setup" },
+    { "name": "events", "group": "tools", "description": "Search the event log" },
+    { "name": "lookup-org", "group": "tools", "description": "Find an organisation by name" }
+  ]
+}
