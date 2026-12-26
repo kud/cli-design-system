@@ -1,0 +1,23 @@
+ ›  type to search
+ ──────────────────────────────────────────────────────────────────────────────
+  DAILY
+ ❯ deploy      Ship the current branch to an environment
+   logs        Follow a service's output
+
+  RELEASE
+   changelog   What changed since the last release
+   publish     Tag a release, then push the packages, the images and the notes…
+   rollback    Return an environment to its previous release
+
+  CONFIG
+   login       Sign in to acme                                          account
+   tokens      List, create and revoke access tokens                    account
+   proxy       Route requests through a proxy                           network
+
+  TOOLS
+   audit       Who changed what, and when
+   doctor      Check the local setup
+   events      Search the event log
+   lookup-org  Find an organisation by name
+ ──────────────────────────────────────────────────────────────────────────────
+ ↑↓ move  ⏎ run  esc quit                                               1 of 12

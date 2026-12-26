@@ -1,5 +1,5 @@
 {
-  "spec": "0.5.2",
+  "spec": "0.6.0",
   "implementations": {
     "shui": {
       "repo": "kud/shui",
@@ -20,9 +20,10 @@
       "language": "typescript",
       "kind": "node",
       "conformsTo": "0.4.4",
-      "components": ["pill"],
+      "components": ["pill", "command-palette"],
       "knownGaps": [
         "Timeline lacks secret, plan and pending rows, and its fixture copy misses plan-changed.",
+        "The command palette draws descriptions, trails, the counter and its rules with the terminal's faint attribute, not the muted and dim roles.",
         "No usage/help component."
       ]
     }
@@ -66,7 +67,8 @@
     { "group": "Input", "component": "single choice", "spec": "planned", "shui": "`shui select`, `shui radio`", "inkUi": "`Select`", "notes": "", "accessibility": "not audited" },
     { "group": "Input", "component": "multiple choice", "spec": "planned", "shui": "`shui multiselect`", "inkUi": "`MultiSelect`", "notes": "", "accessibility": "not audited" },
     { "group": "Input", "component": "grouped picker with detail pane", "spec": "kind-specific", "shui": "`shui multiselect` (grouped, full screen)", "inkUi": "missing", "notes": "shui has the deepest version.", "accessibility": "not audited" },
-    { "group": "Input", "component": "command palette, filter bar", "spec": "kind-specific", "shui": "missing", "inkUi": "`CommandPalette`, `FilterBar`", "notes": "", "accessibility": "not audited" },
+    { "group": "Input", "component": "command palette", "spec": "v0.6.0", "shui": "missing", "inkUi": "`CommandPalette`, `fuzzyFilter`", "notes": "Full screen only. ink-ui paints its greys with the faint attribute rather than the muted and dim roles.", "accessibility": "Spec: a match is underlined and bold, never a tint alone; the cursor row carries the pointer and bold. Under NO_COLOR no cell is marked and the order carries the match." },
+    { "group": "Input", "component": "filter bar", "spec": "kind-specific", "shui": "missing", "inkUi": "`FilterBar`", "notes": "", "accessibility": "not audited" },
     { "group": "Input", "component": "switch, toggle", "spec": "planned", "shui": "missing", "inkUi": "`Switch`, `Toggle`, `ToggleSwitch`", "notes": "", "accessibility": "not audited" },
     { "group": "Motion", "component": "spinner", "spec": "planned", "shui": "`shui spinner`, `shui loader`", "inkUi": "`Spinner`", "notes": "shui hand-types its frames; ink-ui takes them from a library.", "accessibility": "shui: ignores NO_MOTION and has no non-TTY check." },
     { "group": "Motion", "component": "timeline", "spec": "planned", "shui": "`shui timeline`", "inkUi": "`createTimeline`", "notes": "Shared fixtures exist; ink-ui lacks secret, plan and pending rows. Moves here next.", "accessibility": "shui: its spinner ignores NO_MOTION." },

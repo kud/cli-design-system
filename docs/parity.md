@@ -1,6 +1,6 @@
 # Parity
 
-Generated from `implementations.json` (spec 0.5.2) by `npm run parity`. Edit the JSON, never this file.
+Generated from `implementations.json` (spec 0.6.0) by `npm run parity`. Edit the JSON, never this file.
 
 Spec status: a version (`v0.2.0`) means a full spec and cases; `planned` is shared vocabulary waiting for its spec; `kind-specific` is documented but not required of every implementation; `deprecated` should go. Accessibility lists each kit's known gaps against [`foundations/accessibility.md`](../foundations/accessibility.md); `not audited` means nobody has checked yet.
 
@@ -61,7 +61,8 @@ Spec status: a version (`v0.2.0`) means a full spec and cases; `planned` is shar
 | single choice | planned | `shui select`, `shui radio` | `Select` |  | not audited |
 | multiple choice | planned | `shui multiselect` | `MultiSelect` |  | not audited |
 | grouped picker with detail pane | kind-specific | `shui multiselect` (grouped, full screen) | missing | shui has the deepest version. | not audited |
-| command palette, filter bar | kind-specific | missing | `CommandPalette`, `FilterBar` |  | not audited |
+| command palette | v0.6.0 | missing | `CommandPalette`, `fuzzyFilter` | Full screen only. ink-ui paints its greys with the faint attribute rather than the muted and dim roles. | Spec: a match is underlined and bold, never a tint alone; the cursor row carries the pointer and bold. Under NO_COLOR no cell is marked and the order carries the match. |
+| filter bar | kind-specific | missing | `FilterBar` |  | not audited |
 | switch, toggle | planned | missing | `Switch`, `Toggle`, `ToggleSwitch` |  | not audited |
 
 ## Motion

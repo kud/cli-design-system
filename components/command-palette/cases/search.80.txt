@@ -1,0 +1,12 @@
+ › log
+ ──────────────────────────────────────────────────────────────────────────────
+ ❯ logs        Follow a service's output                                  daily
+   login       Sign in to acme                                 config › account
+   changelog   What changed since the last release                      release
+   audit       Who changed what, and when                                 tools
+   events      Search the event log                                       tools
+   lookup-org  Find an organisation by name                               tools
+
+
+ ──────────────────────────────────────────────────────────────────────────────
+ ↑↓ move  ⏎ run  esc clear                                              6 of 12
