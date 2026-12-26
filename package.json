@@ -10,6 +10,6 @@
     "parity": "node checks/parity.mjs"
   },
   "devDependencies": {
-    "@kud/glyphs": "^0.6.0"
+    "@kud/glyphs": "^0.7.0"
   }
 }
