@@ -20,7 +20,7 @@ A row is not a [key-value field](../../docs/parity.md): a field states a value, 
 | indent | `spacing.indent`, two cells |
 | `tag` | the outcome, a lower-case word or one state glyph, painted in the variant's role; padded to the tag column (9 cells unless the caller sets it) |
 | `name` | the thing, bold; padded to the name column (28 cells unless the caller sets it) |
-| `detail` | optional; what the reader needs to know, in `muted` |
+| `detail` | optional; what the reader needs to know, in `muted`. Where the detail is the news rather than its context (`missing`, `3 of 9 not backed up`), the caller may ask for it in the variant's role instead |
 | `fix` | optional, repeatable; the next step, on a line of its own behind the arrow (`→`, `->` in ASCII), in `muted` |
 | command | a fix that starts with `run: ` is a command: the arrow and `run:` are `muted`, the command is plain, so it is the part the eye lands on |
 
@@ -75,5 +75,6 @@ Styled cases (the tag's role, bold name, muted detail), the 16-colour depth, and
 
 - Do: keep the detail to what the reader needs to act; the fix is where the action goes.
 - Do: write a command as `run: <command>`, complete, so it can be pasted as it stands.
+- Don't: paint every detail. A report where each row is loud has no row that is; keep the variant's colour for the rows that need the reader.
 - Don't: put the fix after a dash on the detail (`missing — run: …`). On a narrow terminal the command is the part that falls off the line.
 - Don't: pad a row by hand to line it up with the kit's. Set the column widths.
