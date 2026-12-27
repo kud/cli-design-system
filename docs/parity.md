@@ -1,6 +1,6 @@
 # Parity
 
-Generated from `implementations.json` (spec 0.7.0) by `npm run parity`. Edit the JSON, never this file.
+Generated from `implementations.json` (spec 0.8.0) by `npm run parity`. Edit the JSON, never this file.
 
 Spec status: a version (`v0.2.0`) means a full spec and cases; `planned` is shared vocabulary waiting for its spec; `kind-specific` is documented but not required of every implementation; `deprecated` should go. Accessibility lists each kit's known gaps against [`foundations/accessibility.md`](../foundations/accessibility.md); `not audited` means nobody has checked yet.
 
@@ -18,6 +18,7 @@ Spec status: a version (`v0.2.0`) means a full spec and cases; `planned` is shar
 | desktop notification | planned | missing | `notify` |  | not audited |
 | error block (what, why, next command, raw cause) | planned | missing | missing | Hand-written everywhere today. | Neither kit: errors are hand-written, so wording and order vary per tool. |
 | receipt (what changed, what's left, next command) | planned | partial: `shui timeline end`, `shui screen` leave receipt | partial: timeline `end()` | No standalone component on either side. | not audited |
+| empty state | v0.8.0 | missing | `EmptyState` | Calm empty result with muted info glyph, bright answer, optional scope detail, and static hints. | Spec: distinct from errors (Alert); glyph and wording read without colour. |
 
 ## Layout
 
@@ -33,7 +34,10 @@ Spec status: a version (`v0.2.0`) means a full spec and cases; `planned` is shar
 | scroll view | kind-specific | missing | `ScrollView` |  | not audited |
 | layers, modal | kind-specific | missing | `LayerHost`, `Layer` |  | not audited |
 | key hints footer, key legend | planned | partial: inside the picker only | `FooterHints`, `KeyHelp`, `KeyLegend` |  | not audited |
-| help, usage | planned | `shui usage` (byte-pinned fixtures) | missing | Its fixtures move here next. | not audited |
+| help, usage | v0.8.0 | `shui usage` | `Help`, `renderHelp`, `helpFromCommander` | v0.8.0 specifies the shared `--help` layout (`name · summary`, Usage, Commands, Options, Examples, See) with hanging-indent wrapping. | Spec: plain text keeps identical columns and separators (`·` -> `-` in ASCII) under NO_COLOR. |
+| quote | v0.8.0 | missing | `Quote` | Fenced block with a repeating left border gutter (`┆`, `:` in ASCII) that survives line wrapping. | Spec: the gutter glyph carries the fence under NO_COLOR and ASCII. |
+| grid | v0.8.0 | missing | `Grid` | Equal-width multi-column grid with responsive column reduction via `minColumnWidth`. | Spec: reading order and cell spacing hold under NO_COLOR and ASCII. |
+| split pane | v0.8.0 | missing | `SplitPane` | Two-pane master/detail layout with configurable ratio and automatic vertical stack under 60 columns. | Spec: vertical or horizontal rule (`│`/`─`, `|`/`-` in ASCII) separates panes without relying on colour. |
 
 ## Data
 
@@ -46,9 +50,12 @@ Spec status: a version (`v0.2.0`) means a full spec and cases; `planned` is shar
 | progress bar | planned | `shui progress` | `ProgressBar` |  | not audited |
 | meter | planned | missing | `Meter` |  | not audited |
 | hyperlink (OSC 8) | planned | `shui hyperlink`, `shui print-link` | `Link`, `hyperlink` |  | not audited |
-| tree | planned | missing | missing | Glyphs already in `glyph-roles.json`. | not audited |
-| diff | planned | missing | missing |  | not audited |
+| tree | v0.8.0 | missing | `Tree`, `flattenTree` | Box-drawing connectors in `dim` and `+N` folded branch count; ASCII connectors preserve alignment. | Spec: hierarchy and folded counts never rely on colour. |
+| diff | v0.8.0 | missing | `Diff`, `parseDiff` | Unified diff with `+`/`-` gutter, optional old/new line numbers, and truncated lines so gutters stay straight. | Spec: `+`/`-` markers carry every change under NO_COLOR; `added`/`removed` hues only reinforce. |
 | sparkline | planned | missing | missing |  | not audited |
+| kv | v0.8.0 | `shui kv` | `KeyValue` | Aligned label/value summary pairs without colons; keys muted, values bright. | Spec: two-space alignment holds under NO_COLOR and ASCII. |
+| list | v0.8.0 | `shui list` | `UnorderedList` | Indented summary list with optional state glyph and labelled count header; prints nothing when empty. | Spec: state glyph and label word read under NO_COLOR and SHUI_ICONS=none. |
+| tally | v0.8.0 | `shui tally` | missing | Single-line end-of-run state count summary; drops zeros by default. | Spec: glyph, count, and word carry each state; comma-separated in ASCII. |
 
 ## Input
 
@@ -64,6 +71,7 @@ Spec status: a version (`v0.2.0`) means a full spec and cases; `planned` is shar
 | command palette | v0.6.0 | missing | `CommandPalette`, `fuzzyFilter` | Full screen only. ink-ui paints its greys with the faint attribute rather than the muted and dim roles. | Spec: a match is underlined and bold, never a tint alone; the cursor row carries the pointer and bold. Under NO_COLOR no cell is marked and the order carries the match. |
 | filter bar | kind-specific | missing | `FilterBar` |  | not audited |
 | switch, toggle | planned | missing | `Switch`, `Toggle`, `ToggleSwitch` |  | not audited |
+| confirm dialog | v0.8.0 | missing | `ConfirmDialog` | Modal confirmation layer built on `Layer` with Cancel focused by default on `tone="danger"`. | Spec: focused action is bracketed and bold, warning glyph reinforces danger tone, Esc always cancels. |
 
 ## Motion
 
@@ -71,7 +79,7 @@ Spec status: a version (`v0.2.0`) means a full spec and cases; `planned` is shar
 | --- | --- | --- | --- | --- | --- |
 | spinner | planned | `shui spinner`, `shui loader` | `Spinner` | shui hand-types its frames; ink-ui takes them from a library. | shui: ignores NO_MOTION and has no non-TTY check. |
 | timeline | planned | `shui timeline` | `createTimeline` | Shared fixtures exist; ink-ui lacks secret, plan and pending rows. Moves here next. | shui: its spinner ignores NO_MOTION. |
-| task steps | planned | `shui task-start\|task-done`, step counter | missing | Overlaps the timeline; candidate for retirement. | not audited |
+| task steps | v0.8.0 | `shui task-start\|task-done`, step counter | `Steps` | Presentational step list with six distinct state shapes (`✓`, spinner, `⚠`, `✗`, `-`, `◌`). | Spec: six distinct shapes read without colour; running step holds a still frame under NO_MOTION. |
 | skeleton rows | planned | missing | `SkeletonBar`, `SkeletonRows` |  | not audited |
 | loading screen | kind-specific | missing | `LoadingScreen` |  | not audited |
 | terminal tab progress (OSC 9;4) | planned | inside `progress`, `spinner`, `timeline` | `useTerminalProgress` (not exported) |  | not audited |

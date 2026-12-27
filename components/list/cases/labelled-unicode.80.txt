@@ -1,0 +1,3 @@
+  ✗ casks failed (2)
+    • firefox
+    • zoom
