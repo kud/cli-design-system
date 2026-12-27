@@ -1,0 +1,6 @@
+✓ Build application 1.2s
+⠋ Run test suite
+⚠ Check bundle budget +4 KB
+✗ Publish artefact 403
+- Notify channel skipped
+◌ Clean temporary files

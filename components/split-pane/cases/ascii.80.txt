@@ -1,0 +1,2 @@
+Items      | Detail
+> SHOP-312 | Retry a declined card

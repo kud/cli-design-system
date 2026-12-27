@@ -1,0 +1,7 @@
+CPU 12%
+
+RAM 4.2 GB
+
+Disk 64%
+
+Load 0.84

@@ -1,0 +1,6 @@
+src/config.ts
+@@ -10,3 +10,3 @@
+  const retries = 3
+- const timeout = 5000
++ const timeout = 10000
+  export { retries, timeout }
