@@ -1,0 +1,4 @@
+  differs   DB_HOST                      vault and file disagree
+                                         → run: acme secrets diff DB_HOST
+                                         → then keep one with acme secrets pull
+                                           or push

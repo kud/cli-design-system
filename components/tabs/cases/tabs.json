@@ -1,0 +1,29 @@
+{
+  "calm": [
+    { "label": "In progress", "count": 2 },
+    { "label": "Review", "count": 1 },
+    { "label": "QA", "count": 2 },
+    { "label": "Ready to merge", "count": 2 },
+    { "label": "Blocked", "count": 1 },
+    { "label": "To do", "count": 1 },
+    { "label": "Done", "count": 2 }
+  ],
+  "one-warning": [
+    { "label": "In progress", "count": 2 },
+    { "label": "Review", "count": 1 },
+    { "label": "QA", "count": 2, "warning": 1 },
+    { "label": "Ready to merge", "count": 2 },
+    { "label": "Blocked", "count": 1 },
+    { "label": "To do", "count": 1 },
+    { "label": "Done", "count": 2 }
+  ],
+  "two-warnings": [
+    { "label": "In progress", "count": 2 },
+    { "label": "Review", "count": 1 },
+    { "label": "QA", "count": 2, "warning": 1 },
+    { "label": "Ready to merge", "count": 2 },
+    { "label": "Blocked", "count": 1, "warning": 3 },
+    { "label": "To do", "count": 1 },
+    { "label": "Done", "count": 2 }
+  ]
+}

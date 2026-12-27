@@ -93,16 +93,22 @@ for (const component of readdirSync(new URL("components/", root))) {
     const name = file.slice(0, -3)
     const props = frontMatter(read(dir + file), dir + file)
     for (const key of ["colour", "glyphs", "ground"]) if (!props[key]) fail(`${dir}${file}: missing ${key}`)
-    const plainPath = `${dir}${name}.80.txt`
+    // A case is drawn at 80 columns unless it says otherwise: the narrow forms are cases too.
+    const columns = props.columns ?? "80"
+    if (!/^[1-9]\d*$/.test(columns)) { fail(`${dir}${file}: columns must be a number, got "${columns}"`); continue }
+    const plainPath = `${dir}${name}.${columns}.txt`
     if (!existsSync(new URL(plainPath, root))) { fail(`${plainPath}: missing`); continue }
     const plain = read(plainPath)
+    plain.replace(/\n$/, "").split("\n").forEach((line, i) => {
+      if ([...line].length > +columns) fail(`${plainPath}:${i + 1}: ${[...line].length} columns, the case says ${columns}`)
+    })
     if (!plain.endsWith("\n") || plain.endsWith("\n\n")) fail(`${plainPath}: must end with exactly one newline`)
     checkPlainLines(plain, plainPath)
     const env = `${props.colour}/${props.glyphs}/${props.ground}`
     const key = `${env}:${plain}`
     if (seen.has(key)) fail(`state collision in ${component}: ${seen.get(key)} and ${name} print the same plain text`)
     seen.set(key, name)
-    const styledPath = `${dir}${name}.80.styled.txt`
+    const styledPath = `${dir}${name}.${columns}.styled.txt`
     if (existsSync(new URL(styledPath, root))) {
       const styled = read(styledPath).replace(/\n$/, "")
       checkRuns(styled, styledPath, props.colour)

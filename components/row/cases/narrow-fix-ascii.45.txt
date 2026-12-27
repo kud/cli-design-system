@@ -1,0 +1,2 @@
+  missing DB_USER      not in the vault
+          -> run: acme secrets add DB_USER
