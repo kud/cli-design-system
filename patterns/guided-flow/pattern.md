@@ -57,4 +57,4 @@ Steps move `pending → running → done | failed`; a step after a failure is `s
 
 ## To become stable
 
-Cases for `heading-tiers`, `key-value-fields`, `confirm`, `timeline`, `spinner`, `receipt` and `error-block`, then ASCII-glyph frames and the remaining 40-column frames.
+Cases for `heading-tiers`, `key-value-fields`, `confirm`, `spinner`, `receipt` and `error-block`, then ASCII-glyph frames and the remaining 40-column frames.
