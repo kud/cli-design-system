@@ -99,8 +99,10 @@ for (const component of readdirSync(new URL("components/", root))) {
     const plainPath = `${dir}${name}.${columns}.txt`
     if (!existsSync(new URL(plainPath, root))) { fail(`${plainPath}: missing`); continue }
     const plain = read(plainPath)
+    // Passthrough lines (such as another program's raw output) are intentionally left unfolded by the component.
+    const unwrapped = new Set((props["unwrapped-lines"] ?? "").split(",").map((s) => +s.trim()).filter(Boolean))
     plain.replace(/\n$/, "").split("\n").forEach((line, i) => {
-      if ([...line].length > +columns) fail(`${plainPath}:${i + 1}: ${[...line].length} columns, the case says ${columns}`)
+      if (!unwrapped.has(i + 1) && [...line].length > +columns) fail(`${plainPath}:${i + 1}: ${[...line].length} columns, the case says ${columns}`)
     })
     if (!plain.endsWith("\n") || plain.endsWith("\n\n")) fail(`${plainPath}: must end with exactly one newline`)
     checkPlainLines(plain, plainPath)
